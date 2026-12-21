@@ -2,135 +2,103 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ALI VPN — Admin</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
 :root{
- --bg:#090909;--panel:#121212;--panel2:#181818;
- --gold:#d5ad59;--gold2:#f0d18a;--text:#f5f0e5;
- --muted:#858585;--border:#29251d;
+--bg:#090909;--panel:#121212;--panel2:#191919;
+--gold:#d5ad59;--gold2:#f0d18a;
+--text:#f5f0e5;--muted:#888;--border:#30291e;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-#authScreen{
- position:fixed;inset:0;z-index:1000;background:#090909;
- display:flex;align-items:center;justify-content:center;padding:20px;
-}
-.auth-box{
- width:100%;max-width:390px;background:#121212;
- border:1px solid #554323;border-radius:17px;padding:30px;text-align:center;
-}
+#authScreen{position:fixed;inset:0;z-index:1000;background:#090909;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-box{width:100%;max-width:390px;background:#121212;border:1px solid #554323;border-radius:17px;padding:30px;text-align:center}
 .auth-logo{font-size:30px;font-weight:900;letter-spacing:2px}
-.auth-logo span{color:var(--gold)}
+.auth-logo span,.gold{color:var(--gold)}
 .auth-sub{color:var(--gold);font-size:10px;letter-spacing:3px;margin-top:8px}
 .auth-message{color:#aaa;font-size:13px;line-height:1.7;margin:25px 0}
-.auth-loader{
- width:30px;height:30px;border:3px solid #393126;
- border-top-color:var(--gold);border-radius:50%;
- animation:spin 1s linear infinite;margin:20px auto;
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.auth-error{color:#e58c8c}
 #app{display:none}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#0d0d0d;border-right:1px solid var(--border);padding:24px 15px;flex-shrink:0}
+.sidebar{width:235px;background:#0d0d0d;border-right:1px solid var(--border);padding:22px 14px;flex-shrink:0}
 .logo{font-size:25px;font-weight:900;letter-spacing:2px;padding:5px 12px}
-.logo span{color:var(--gold)}
-.brand-sub{font-size:10px;color:var(--gold);letter-spacing:3px;padding:5px 12px 28px}
+.brand-sub{font-size:10px;color:var(--gold);letter-spacing:3px;padding:5px 12px 25px}
 .nav-title{font-size:10px;color:#666;letter-spacing:2px;padding:15px 12px 8px}
-.nav button{width:100%;border:0;background:none;color:#aaa;text-align:left;padding:13px 12px;border-radius:9px;margin:2px 0;font-size:13px}
+.nav button{width:100%;border:0;background:none;color:#aaa;text-align:left;padding:12px;border-radius:9px;margin:2px 0;font-size:13px}
 .nav button:hover,.nav button.active{background:#211b10;color:var(--gold2)}
 .nav button.active{border-left:2px solid var(--gold)}
-.sidebar-bottom{margin-top:35px;padding:13px;border:1px solid var(--border);border-radius:10px;color:#aaa;font-size:11px;line-height:1.6}
+.sidebar-bottom{margin-top:30px;padding:13px;border:1px solid var(--border);border-radius:10px;color:#aaa;font-size:11px;line-height:1.6}
 main{flex:1;min-width:0}
-.topbar{height:70px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+.topbar{min-height:65px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:12px}
 .topbar-title{font-size:13px;color:#aaa}
-.admin{font-size:12px;color:var(--gold);border:1px solid #554323;padding:9px 13px;border-radius:20px}
-.content{padding:27px;max-width:1250px;margin:auto}
-.page{display:none}
-.page.active{display:block}
-h1{font-size:26px;margin:0 0 8px}
-.subtitle{color:var(--muted);font-size:13px;margin-bottom:25px}
-.section-title{font-size:12px;color:var(--gold);letter-spacing:2px;margin:25px 0 14px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:18px}
-.card small{font-size:12px;color:var(--muted)}
-.value{font-size:27px;font-weight:bold;margin-top:12px}
-.gold{color:var(--gold)}
-.card-note{font-size:11px;color:#777;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.module{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:12px;cursor:pointer}
-.module:hover{border-color:#80652f}
-.module strong{font-size:14px;display:block;margin-bottom:9px}
-.module span{font-size:12px;color:#888}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:20px;margin-bottom:17px}
-.panel h3{font-size:15px;margin:0 0 17px}
+.admin{font-size:11px;color:var(--gold);border:1px solid #554323;padding:9px 13px;border-radius:20px}
+.content{padding:25px;max-width:1300px;margin:auto}
+.page{display:none}.page.active{display:block}
+h1{font-size:25px;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:22px}
+.section-title{font-size:11px;color:var(--gold);letter-spacing:2px;margin:24px 0 13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card,.panel,.module{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px}
+.card small{font-size:11px;color:var(--muted)}
+.value{font-size:25px;font-weight:bold;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.module{cursor:pointer}.module:hover{border-color:#80652f}
+.module strong{font-size:13px;display:block;margin-bottom:8px}
+.module span{font-size:11px;color:#888}
+.panel{margin-bottom:15px}
+.panel h3{font-size:14px;margin:0 0 15px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:570px}
-th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--border);font-size:12px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--border);font-size:11px;vertical-align:middle}
 th{color:#888;font-weight:normal}
 td{color:#ddd}
-.status{padding:5px 8px;border-radius:20px;font-size:10px;background:#202016;color:#d5ad59}
-.status.off{background:#251515;color:#d77d7d}
-.btn{background:var(--gold);color:#17120a;border:0;border-radius:8px;padding:11px 16px;font-weight:bold;font-size:12px}
+.btn{background:var(--gold);color:#17120a;border:0;border-radius:7px;padding:10px 13px;font-weight:bold;font-size:11px}
 .btn:hover{background:var(--gold2)}
 .btn.secondary{background:#242424;color:#ddd;border:1px solid #444}
 .btn.danger{background:#391b1b;color:#efaaaa}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.field{margin-bottom:15px}
-.field label{display:block;color:#aaa;font-size:12px;margin-bottom:8px}
-.field input,.field textarea,.field select{width:100%;background:#090909;color:white;border:1px solid #37332b;border-radius:8px;padding:12px;outline:none}
-.field textarea{min-height:110px;resize:vertical}
-.field input:focus,.field textarea:focus{border-color:var(--gold)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.notice{padding:15px;border:1px solid #554323;background:#19150e;color:#cbb98f;border-radius:10px;font-size:12px;line-height:1.6;margin:18px 0}
-.empty{padding:25px;text-align:center;color:#777;font-size:13px}
-.search{max-width:300px}
-.mobile-menu{display:none;background:none;border:0;color:var(--gold);font-size:23px}
-footer{text-align:center;color:#555;font-size:10px;padding:25px}
-@media(max-width:850px){
- .sidebar{width:205px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .grid{grid-template-columns:repeat(2,1fr)}
-}
+.btn.small{padding:7px 9px;font-size:10px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.field{margin-bottom:13px}
+.field label{display:block;color:#aaa;font-size:11px;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;background:#090909;color:white;border:1px solid #37332b;border-radius:7px;padding:11px;outline:none}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.notice{padding:13px;border:1px solid #554323;background:#19150e;color:#cbb98f;border-radius:9px;font-size:11px;line-height:1.6;margin:14px 0}
+.empty{padding:22px;text-align:center;color:#777;font-size:12px}
+.status{padding:5px 8px;border-radius:15px;font-size:10px;background:#202016;color:var(--gold)}
+.status.off{background:#301818;color:#e59a9a}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input{max-width:300px}
+.mobile-menu{display:none;background:none;border:0;color:var(--gold);font-size:22px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242016;border:1px solid #80652f;padding:12px 17px;border-radius:9px;color:#f5e3b8;font-size:12px;z-index:2000;display:none;max-width:90%;text-align:center}
+footer{text-align:center;color:#555;font-size:10px;padding:22px}
+@media(max-width:850px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
- .sidebar{display:none;position:fixed;z-index:5;top:0;bottom:0;left:0;width:250px;box-shadow:10px 0 30px #000}
- .sidebar.open{display:block}
- .mobile-menu{display:block}
- .topbar{padding:0 15px}
- .content{padding:20px 14px}
- .stats{gap:9px}
- .card{padding:14px}
- .value{font-size:23px}
- .grid{grid-template-columns:1fr 1fr}
- .two{grid-template-columns:1fr}
- h1{font-size:23px}
+.sidebar{display:none;position:fixed;z-index:5;top:0;bottom:0;left:0;width:250px;box-shadow:10px 0 30px #000}
+.sidebar.open{display:block}.mobile-menu{display:block}
+.topbar{padding:12px}.content{padding:18px 12px}
+.stats{gap:8px}.card{padding:12px}.value{font-size:21px}
+.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+h1{font-size:22px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- ЭКРАН АВТОРИЗАЦИИ -->
 <div id="authScreen">
  <div class="auth-box">
   <div class="auth-logo">ALI <span>VPN</span></div>
   <div class="auth-sub">ADMINISTRATION</div>
-  <div id="authLoader" class="auth-loader"></div>
-  <div id="authMessage" class="auth-message">
-   Проверяем личность администратора через Telegram...
-  </div>
+  <div id="authMessage" class="auth-message">Проверяем администратора через Telegram...</div>
  </div>
 </div>
 
-<!-- АДМИН-ПАНЕЛЬ -->
 <div id="app">
 <div class="layout">
-
 <aside class="sidebar" id="sidebar">
  <div class="logo">ALI <span>VPN</span></div>
  <div class="brand-sub">ADMINISTRATION</div>
@@ -142,26 +110,19 @@ footer{text-align:center;color:#555;font-size:10px;padding:25px}
   <button data-page="subscriptions">◉ Подписки</button>
   <button data-page="payments">▣ Платежи</button>
  </div>
-
  <div class="nav-title">УПРАВЛЕНИЕ</div>
  <div class="nav">
   <button data-page="plans">◇ Тарифы</button>
   <button data-page="referrals">♧ Рефералы</button>
-  <button data-page="campaigns">▤ Реклама и рассылки</button>
+  <button data-page="campaigns">▤ Реклама</button>
  </div>
-
  <div class="nav-title">ДОПОЛНИТЕЛЬНО</div>
  <div class="nav">
   <button data-page="analytics">▥ Аналитика</button>
   <button data-page="support">♧ Поддержка</button>
   <button data-page="settings">⚙ Настройки</button>
  </div>
-
- <div class="sidebar-bottom">
-  <span class="gold">ALI VPN</span><br>
-  Версия панели 1.1<br>
-  Защищённый вход Telegram
- </div>
+ <div class="sidebar-bottom"><span class="gold">ALI VPN</span><br>Версия панели 2.0<br>Защищённый вход Telegram</div>
 </aside>
 
 <main>
@@ -177,160 +138,167 @@ footer{text-align:center;color:#555;font-size:10px;padding:25px}
 
  <section class="page active" id="dashboard">
   <h1>Панель управления</h1>
-  <div class="subtitle">Добро пожаловать в административную систему ALI VPN</div>
-
-  <div class="section-title">ОСНОВНЫЕ ПОКАЗАТЕЛИ</div>
+  <div class="subtitle">Реальные данные из базы ALI VPN</div>
   <div class="stats">
-   <div class="card"><small>Всего пользователей</small><div class="value">—</div><div class="card-note">Ожидает подключения базы</div></div>
-   <div class="card"><small>Активные подписки</small><div class="value gold">—</div><div class="card-note">Текущие подключения</div></div>
-   <div class="card"><small>Платежи</small><div class="value">—</div><div class="card-note">Все операции</div></div>
-   <div class="card"><small>Рефералы</small><div class="value">—</div><div class="card-note">Приглашённые пользователи</div></div>
+   <div class="card"><small>Всего пользователей</small><div class="value" id="dUsers">—</div></div>
+   <div class="card"><small>Активные подписки</small><div class="value gold" id="dSubs">—</div></div>
+   <div class="card"><small>Платежи</small><div class="value" id="dPayments">—</div></div>
+   <div class="card"><small>Рефералы</small><div class="value" id="dRefs">—</div></div>
   </div>
-
+  <div class="section-title">ВЫРУЧКА</div>
+  <div class="card"><small>Платежи со статусом paid</small><div class="value gold" id="dRevenue">— ₽</div></div>
   <div class="section-title">БЫСТРЫЙ ДОСТУП</div>
   <div class="grid">
    <div class="module" onclick="showPage('users')"><strong>♙ Пользователи</strong><span>Аккаунты и блокировки</span></div>
    <div class="module" onclick="showPage('subscriptions')"><strong>◉ Подписки</strong><span>Сроки и статусы</span></div>
-   <div class="module" onclick="showPage('campaigns')"><strong>▤ Реклама</strong><span>Создание объявлений</span></div>
+   <div class="module" onclick="showPage('campaigns')"><strong>▤ Реклама</strong><span>Рекламные черновики</span></div>
    <div class="module" onclick="showPage('plans')"><strong>◇ Тарифы</strong><span>Цены и периоды</span></div>
    <div class="module" onclick="showPage('payments')"><strong>▣ Платежи</strong><span>История оплат</span></div>
    <div class="module" onclick="showPage('analytics')"><strong>▥ Аналитика</strong><span>Статистика сервиса</span></div>
   </div>
-
-  <div class="notice">Авторизация администратора проверяется сервером. Данные и управление появятся после подключения соответствующих API.</div>
+  <div class="actions" style="margin-top:16px"><button class="btn" onclick="loadDashboard()">Обновить статистику</button></div>
  </section>
 
  <section class="page" id="users">
   <h1>Пользователи</h1>
-  <div class="subtitle">Управление клиентскими аккаунтами ALI VPN</div>
+  <div class="subtitle">Поиск, просмотр и управление аккаунтами</div>
   <div class="panel">
-   <div class="field"><label>Поиск пользователя</label><input id="userSearch" class="search" placeholder="Telegram ID или username" oninput="searchUsers()"></div>
-   <div class="table-wrap">
-    <table><thead><tr><th>ПОЛЬЗОВАТЕЛЬ</th><th>TELEGRAM ID</th><th>СТАТУС</th><th>ДЕЙСТВИЕ</th></tr></thead>
-    <tbody id="usersTable"><tr><td colspan="4" class="empty">Подключим список пользователей из базы данных D1</td></tr></tbody></table>
+   <div class="toolbar">
+    <input id="userSearch" placeholder="Telegram ID, username или имя">
+    <button class="btn" onclick="loadUsers()">Найти</button>
+    <button class="btn secondary" onclick="document.getElementById('userSearch').value='';loadUsers()">Все</button>
    </div>
+   <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>ИМЯ</th><th>TELEGRAM ID</th><th>СТАТУС</th><th>РЕКЛАМА</th><th>ДЕЙСТВИЕ</th></tr></thead>
+    <tbody id="usersTable"><tr><td colspan="6" class="empty">Загрузка...</td></tr></tbody>
+   </table></div>
   </div>
  </section>
 
  <section class="page" id="subscriptions">
   <h1>Подписки</h1>
-  <div class="subtitle">Контроль доступа и сроков действия подписок</div>
-  <div class="stats">
-   <div class="card"><small>Активные</small><div class="value gold">—</div></div>
-   <div class="card"><small>Истекшие</small><div class="value">—</div></div>
-   <div class="card"><small>Ожидают оплаты</small><div class="value">—</div></div>
-   <div class="card"><small>Всего</small><div class="value">—</div></div>
+  <div class="subtitle">Создание и отмена записей подписок</div>
+  <div class="panel">
+   <h3>Выдать подписку вручную</h3>
+   <div class="two">
+    <div class="field"><label>ID пользователя из таблицы пользователей</label><input id="subUserId" type="number" min="1" placeholder="Например: 1"></div>
+    <div class="field"><label>Тариф</label><select id="subPlanId"><option value="">Загрузка тарифов...</option></select></div>
+   </div>
+   <button class="btn" onclick="createSubscription()">Создать подписку</button>
+   <div class="notice">Ручная выдача создаёт запись в базе. VPN-конфигурация и реальное подключение пока не выдаются.</div>
   </div>
-  <div class="panel" style="margin-top:18px">
-   <h3>Список подписок</h3>
-   <div class="empty">Подключение к таблице subscriptions будет следующим этапом.</div>
+  <div class="panel">
+   <h3>Все подписки</h3>
+   <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>ПОЛЬЗОВАТЕЛЬ</th><th>ТАРИФ</th><th>СТАТУС</th><th>ДО</th><th>ДЕЙСТВИЕ</th></tr></thead>
+    <tbody id="subsTable"><tr><td colspan="6" class="empty">Загрузка...</td></tr></tbody>
+   </table></div>
   </div>
  </section>
 
  <section class="page" id="payments">
   <h1>Платежи</h1>
   <div class="subtitle">История финансовых операций</div>
-  <div class="panel">
-   <h3>История платежей</h3>
-   <div class="table-wrap">
-    <table><thead><tr><th>ID</th><th>ПОЛЬЗОВАТЕЛЬ</th><th>СУММА</th><th>СТАТУС</th><th>ДАТА</th></tr></thead>
-    <tbody><tr><td colspan="5" class="empty">Платежи появятся после подключения базы данных и платёжной системы.</td></tr></tbody></table>
-   </div>
-  </div>
+  <div class="notice">Этот раздел показывает записи из базы. Подтверждение платежей будет подключено после интеграции платёжного провайдера.</div>
+  <div class="panel"><div class="table-wrap"><table>
+   <thead><tr><th>ID</th><th>ПОЛЬЗОВАТЕЛЬ</th><th>СУММА</th><th>ПРОВАЙДЕР</th><th>СТАТУС</th><th>ДАТА</th></tr></thead>
+   <tbody id="paymentsTable"><tr><td colspan="6" class="empty">Загрузка...</td></tr></tbody>
+  </table></div></div>
  </section>
 
  <section class="page" id="plans">
   <h1>Тарифы</h1>
-  <div class="subtitle">Настройка стоимости и продолжительности подписок</div>
-  <div class="grid">
-   <div class="card"><small>7 дней</small><div class="value gold">— ₽</div><div class="card-note">Недельный тариф</div></div>
-   <div class="card"><small>30 дней</small><div class="value gold">— ₽</div><div class="card-note">Месячный тариф</div></div>
-   <div class="card"><small>90 дней</small><div class="value gold">— ₽</div><div class="card-note">Квартальный тариф</div></div>
+  <div class="subtitle">Создание и редактирование предложений</div>
+  <div class="panel">
+   <h3 id="planFormTitle">Добавить тариф</h3>
+   <input type="hidden" id="planId">
+   <div class="two">
+    <div class="field"><label>Название</label><input id="planName" placeholder="Месячный тариф"></div>
+    <div class="field"><label>Длительность в днях</label><input id="planDays" type="number" min="1" max="3650" placeholder="30"></div>
+   </div>
+   <div class="field"><label>Цена в рублях</label><input id="planPrice" type="number" min="0" step="0.01" placeholder="299"></div>
+   <div class="actions">
+    <button class="btn" onclick="savePlan()">Сохранить тариф</button>
+    <button class="btn secondary" onclick="resetPlanForm()">Очистить</button>
+   </div>
   </div>
-  <div class="notice">Здесь позже можно будет создавать тарифы, менять цены, включать и отключать предложения. Изменения будут сохраняться в базе.</div>
+  <div class="panel"><h3>Список тарифов</h3>
+   <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>НАЗВАНИЕ</th><th>ДНИ</th><th>ЦЕНА</th><th>СТАТУС</th><th>ДЕЙСТВИЕ</th></tr></thead>
+    <tbody id="plansTable"><tr><td colspan="6" class="empty">Загрузка...</td></tr></tbody>
+   </table></div>
+  </div>
  </section>
 
  <section class="page" id="referrals">
   <h1>Реферальная система</h1>
-  <div class="subtitle">Приглашения и рост аудитории</div>
-  <div class="stats">
-   <div class="card"><small>Приглашено пользователей</small><div class="value gold">—</div></div>
-   <div class="card"><small>Активные рефералы</small><div class="value">—</div></div>
-  </div>
-  <div class="panel" style="margin-top:18px">
-   <h3>Настройки реферальной программы</h3>
-   <div class="field"><label>Бонус за приглашение</label><input placeholder="Настроим позже"></div>
-   <div class="notice">Будет учитываться уникальность приглашений. Самоприглашения и повторные начисления будут блокироваться сервером.</div>
-  </div>
+  <div class="subtitle">Приглашения, сохранённые в базе данных</div>
+  <div class="panel"><div class="table-wrap"><table>
+   <thead><tr><th>ID</th><th>ПРИГЛАСИЛ</th><th>ПРИГЛАШЁННЫЙ</th><th>ДАТА</th></tr></thead>
+   <tbody id="refsTable"><tr><td colspan="4" class="empty">Загрузка...</td></tr></tbody>
+  </table></div></div>
  </section>
 
  <section class="page" id="campaigns">
   <h1>Реклама и рассылки</h1>
-  <div class="subtitle">Создание рекламных кампаний и объявлений</div>
+  <div class="subtitle">Создание и сохранение рекламных черновиков</div>
   <div class="panel">
-   <h3>Создать рекламное объявление</h3>
+   <h3>Новая кампания</h3>
    <div class="field"><label>Название кампании</label><input id="campaignTitle" placeholder="Например: Новогодняя акция"></div>
-   <div class="field"><label>Текст объявления</label><textarea id="campaignText" placeholder="Напишите текст для пользователей..."></textarea></div>
+   <div class="field"><label>Текст объявления</label><textarea id="campaignText" placeholder="Текст для пользователей"></textarea></div>
    <div class="two">
-    <div class="field"><label>Текст кнопки</label><input id="campaignButton" placeholder="Подробнее"></div>
-    <div class="field"><label>Ссылка кнопки</label><input id="campaignUrl" placeholder="https://..."></div>
-   </div>
-   <div class="field"><label>Тип контента</label>
-    <select id="campaignMedia">
-     <option value="text">Только текст</option>
-     <option value="photo">Фото — подключим позже</option>
-     <option value="video">Видео — подключим позже</option>
-    </select>
-   </div>
-   <div class="field"><label>Аудитория</label>
-    <select id="campaignAudience">
-     <option>Пользователи, согласившиеся на рекламу</option>
-     <option>Тестовая аудитория</option>
-    </select>
+    <div class="field"><label>Текст кнопки (необязательно)</label><input id="campaignButton" placeholder="Подробнее"></div>
+    <div class="field"><label>Ссылка кнопки (необязательно)</label><input id="campaignUrl" placeholder="https://example.com"></div>
    </div>
    <div class="actions">
-    <button class="btn" onclick="previewCampaign()">Предпросмотр</button>
-    <button class="btn secondary" onclick="saveCampaign()">Сохранить черновик</button>
+    <button class="btn" onclick="saveCampaign()">Сохранить черновик</button>
+    <button class="btn secondary" onclick="previewCampaign()">Предпросмотр</button>
    </div>
-   <div class="notice">Пока объявления сохраняются только в демонстрационном интерфейсе. Реальная рассылка будет подключена через Worker с очередью, ограничением скорости и учётом согласия пользователей.</div>
+   <div id="campaignPreview" class="notice" style="display:none;white-space:pre-wrap"></div>
+   <div class="notice">Пока сохраняются только черновики. Реальная рассылка не запускается. Перед её подключением добавим очередь, ограничение скорости и контроль согласия пользователей.</div>
   </div>
-  <div class="panel">
-   <h3>Мои кампании</h3>
-   <div id="campaignList" class="empty">Пока нет сохранённых черновиков.</div>
+  <div class="panel"><h3>Сохранённые кампании</h3>
+   <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>НАЗВАНИЕ</th><th>СТАТУС</th><th>ДАТА</th><th>ДЕЙСТВИЕ</th></tr></thead>
+    <tbody id="campaignsTable"><tr><td colspan="5" class="empty">Загрузка...</td></tr></tbody>
+   </table></div>
   </div>
  </section>
 
  <section class="page" id="analytics">
   <h1>Аналитика</h1>
-  <div class="subtitle">Показатели и развитие сервиса</div>
+  <div class="subtitle">Показатели проекта из базы данных</div>
   <div class="stats">
-   <div class="card"><small>Новые пользователи</small><div class="value">—</div></div>
-   <div class="card"><small>Выручка</small><div class="value gold">— ₽</div></div>
-   <div class="card"><small>Продления</small><div class="value">—</div></div>
-   <div class="card"><small>Конверсия</small><div class="value">— %</div></div>
+   <div class="card"><small>Всего пользователей</small><div class="value" id="aUsers">—</div></div>
+   <div class="card"><small>Новые за 30 дней</small><div class="value gold" id="aNew">—</div></div>
+   <div class="card"><small>Оплаченные платежи</small><div class="value" id="aPaid">—</div></div>
+   <div class="card"><small>Активные подписки</small><div class="value" id="aSubs">—</div></div>
   </div>
-  <div class="panel" style="margin-top:18px"><h3>Статистика за период</h3><div class="empty">Графики появятся после подключения аналитики.</div></div>
+  <div class="panel" style="margin-top:15px"><small>Выручка по платежам со статусом paid</small><div class="value gold" id="aRevenue">— ₽</div></div>
+  <button class="btn" onclick="loadAnalytics()">Обновить</button>
  </section>
 
  <section class="page" id="support">
   <h1>Поддержка</h1>
-  <div class="subtitle">Обращения клиентов</div>
-  <div class="panel">
-   <h3>Канал поддержки</h3>
-   <p style="color:#aaa;font-size:13px">Telegram: @allishkas</p>
-   <a href="https://t.me/allishkas" target="_blank" rel="noopener noreferrer"><button class="btn">Открыть поддержку</button></a>
-  </div>
+  <div class="subtitle">Обращения, записанные в таблицу support_tickets</div>
+  <div class="notice">Пока бот не создаёт обращения автоматически. Ответы ниже сохраняются в базе, но отправка ответа в Telegram ещё не подключена.</div>
+  <div class="panel"><div class="table-wrap"><table>
+   <thead><tr><th>ID</th><th>TELEGRAM ID</th><th>ОБРАЩЕНИЕ</th><th>СТАТУС</th><th>ОТВЕТ</th></tr></thead>
+   <tbody id="supportTable"><tr><td colspan="5" class="empty">Загрузка...</td></tr></tbody>
+  </table></div></div>
  </section>
 
  <section class="page" id="settings">
   <h1>Настройки</h1>
-  <div class="subtitle">Основные параметры сервиса</div>
+  <div class="subtitle">Параметры проекта, сохраняемые в базе</div>
   <div class="panel">
-   <h3>Информация о проекте</h3>
-   <div class="field"><label>Название сервиса</label><input value="ALI VPN" disabled></div>
-   <div class="field"><label>Telegram-бот</label><input value="@alishkas001_bot" disabled></div>
-   <div class="field"><label>Поддержка</label><input value="@allishkas" disabled></div>
-   <div class="notice">Секретные ключи нельзя размещать в этом HTML-файле.</div>
+   <div class="field"><label>Название сервиса</label><input id="settingName"></div>
+   <div class="field"><label>Telegram поддержки</label><input id="settingSupport"></div>
+   <div class="field"><label>Режим обслуживания</label>
+    <select id="settingMaintenance"><option value="false">Выключен</option><option value="true">Включён</option></select>
+   </div>
+   <button class="btn" onclick="saveSettings()">Сохранить настройки</button>
+   <div class="notice">Секретные ключи, токены и пароли здесь не хранятся и не показываются.</div>
   </div>
  </section>
 
@@ -340,148 +308,296 @@ footer{text-align:center;color:#555;font-size:10px;padding:25px}
 </div>
 </div>
 
-<div id="preview" style="display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:20px">
- <div class="panel" style="width:100%;max-width:430px">
-  <h3>Предпросмотр объявления</h3>
-  <div id="previewContent" style="white-space:pre-wrap;color:#ddd;font-size:14px;line-height:1.6"></div>
-  <div class="actions" style="margin-top:20px">
-   <button class="btn secondary" onclick="closePreview()">Закрыть</button>
-  </div>
- </div>
-</div>
+<div id="toast" class="toast"></div>
 
 <script>
 const API_URL = "https://ali-vpn-bot.alishkassss1211.workers.dev";
+let initData = "";
+let plansCache = [];
 
 const titles = {
- dashboard:"Обзор",
- users:"Пользователи",
- subscriptions:"Подписки",
- payments:"Платежи",
- plans:"Тарифы",
- referrals:"Рефералы",
- campaigns:"Реклама и рассылки",
- analytics:"Аналитика",
- support:"Поддержка",
+ dashboard:"Обзор",users:"Пользователи",subscriptions:"Подписки",
+ payments:"Платежи",plans:"Тарифы",referrals:"Рефералы",
+ campaigns:"Реклама",analytics:"Аналитика",support:"Поддержка",
  settings:"Настройки"
 };
 
-// ==========================================
-// ЗАЩИЩЁННЫЙ ВХОД
-// ==========================================
+function escapeHTML(value) {
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function toast(message) {
+ const el = document.getElementById("toast");
+ el.textContent = message;
+ el.style.display = "block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer = setTimeout(() => el.style.display = "none", 3200);
+}
+
+async function api(action, extra = {}) {
+ const response = await fetch(API_URL + "/api/admin/" + action, {
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({initData, action, ...extra})
+ });
+
+ let result;
+ try { result = await response.json(); }
+ catch { throw new Error("Сервер вернул некорректный ответ"); }
+
+ if (!response.ok || !result.ok) {
+  throw new Error(result.error || "Ошибка сервера");
+ }
+ return result;
+}
 
 async function authenticateAdmin() {
- const screen = document.getElementById("authScreen");
  const message = document.getElementById("authMessage");
- const loader = document.getElementById("authLoader");
-
  try {
   if (!window.Telegram || !Telegram.WebApp) {
-   throw new Error("Открой панель через Telegram-бота командой /admin.");
+   throw new Error("Открой панель через Telegram командой /admin.");
   }
 
   const tg = Telegram.WebApp;
   tg.ready();
   tg.expand();
-
-  const initData = tg.initData;
+  initData = tg.initData;
 
   if (!initData) {
-   throw new Error("Telegram не передал данные авторизации. Открой панель через кнопку в боте.");
+   throw new Error("Нет данных Telegram. Открой панель через кнопку бота.");
   }
 
-  const response = await fetch(API_URL + "/api/admin/auth", {
-   method: "POST",
-   headers: {
-    "Content-Type": "application/json"
-   },
-   body: JSON.stringify({
-    initData: initData
-   })
-  });
-
-  let result;
-
-  try {
-   result = await response.json();
-  } catch {
-   throw new Error("Сервер вернул некорректный ответ.");
-  }
-
-  if (!response.ok || !result.ok) {
-   throw new Error(
-    result.error === "Admin access denied"
-     ? "Доступ запрещён. Этот Telegram-аккаунт не является администратором."
-     : "Не удалось подтвердить личность. Попробуй открыть панель заново."
-   );
-  }
-
-  // Успешная авторизация
+  const result = await api("auth");
   document.getElementById("app").style.display = "block";
-  screen.style.display = "none";
-
-  const firstName = result.user && result.user.first_name
-   ? result.user.first_name
-   : "ADMIN";
-
+  document.getElementById("authScreen").style.display = "none";
   document.getElementById("adminBadge").textContent =
-   "● ADMIN · " + firstName;
+   "● ADMIN · " + (result.user?.first_name || "ADMIN");
 
+  await loadDashboard();
  } catch (error) {
-  loader.style.display = "none";
-  message.classList.add("auth-error");
   message.textContent = error.message;
-
   const retry = document.createElement("button");
   retry.className = "btn";
   retry.textContent = "Проверить ещё раз";
-  retry.style.marginTop = "15px";
   retry.onclick = () => location.reload();
-
   message.appendChild(document.createElement("br"));
   message.appendChild(retry);
  }
 }
 
-// ==========================================
-// НАВИГАЦИЯ
-// ==========================================
-
 function showPage(id) {
- document.querySelectorAll(".page").forEach(p =>
-  p.classList.remove("active")
- );
-
- document.querySelectorAll(".nav button").forEach(b =>
-  b.classList.remove("active")
- );
+ document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+ document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
 
  const page = document.getElementById(id);
  if (!page) return;
 
  page.classList.add("active");
+ const button = document.querySelector('[data-page="' + id + '"]');
+ if (button) button.classList.add("active");
 
- const btn = document.querySelector('[data-page="' + id + '"]');
- if (btn) btn.classList.add("active");
-
- document.getElementById("topTitle").textContent =
-  titles[id] || id;
-
+ document.getElementById("topTitle").textContent = titles[id] || id;
  document.getElementById("sidebar").classList.remove("open");
- window.scrollTo(0, 0);
+
+ const loaders = {
+  dashboard:loadDashboard,users:loadUsers,subscriptions:loadSubscriptions,
+  payments:loadPayments,plans:loadPlans,referrals:loadReferrals,
+  campaigns:loadCampaigns,analytics:loadAnalytics,support:loadSupport,
+  settings:loadSettings
+ };
+ if (loaders[id]) loaders[id]().catch(e => toast(e.message));
+ window.scrollTo(0,0);
 }
 
-document.querySelectorAll("[data-page]").forEach(btn => {
- btn.addEventListener("click", () => showPage(btn.dataset.page));
+document.querySelectorAll("[data-page]").forEach(button => {
+ button.addEventListener("click", () => showPage(button.dataset.page));
 });
 
 function toggleMenu() {
  document.getElementById("sidebar").classList.toggle("open");
 }
 
-// ==========================================
-// ПРЕДПРОСМОТР РЕКЛАМЫ
-// ==========================================
+async function loadDashboard() {
+ const r = await api("dashboard");
+ const d = r.data;
+ document.getElementById("dUsers").textContent = d.users ?? 0;
+ document.getElementById("dSubs").textContent = d.activeSubscriptions ?? 0;
+ document.getElementById("dPayments").textContent = d.payments ?? 0;
+ document.getElementById("dRefs").textContent = d.referrals ?? 0;
+ document.getElementById("dRevenue").textContent = Number(d.revenue || 0).toLocaleString("ru-RU") + " ₽";
+}
+
+async function loadUsers() {
+ const q = document.getElementById("userSearch").value.trim();
+ const r = await api("users",{q});
+ const rows = r.data || [];
+ const tbody = document.getElementById("usersTable");
+
+ if (!rows.length) {
+  tbody.innerHTML = '<tr><td colspan="6" class="empty">Пользователи не найдены</td></tr>';
+  return;
+ }
+
+ tbody.innerHTML = rows.map(u => `
+ <tr>
+  <td>${u.id}</td>
+  <td>${escapeHTML(u.first_name || "—")}<br><small>@${escapeHTML(u.username || "—")}</small></td>
+  <td>${escapeHTML(u.telegram_id)}</td>
+  <td><span class="status ${u.status === "blocked" ? "off" : ""}">${escapeHTML(u.status)}</span></td>
+  <td>${u.marketing_opt_in ? "Да" : "Нет"}</td>
+  <td><button class="btn small ${u.status === "blocked" ? "" : "danger"}" onclick="changeUserStatus(${u.id},'${u.status === "blocked" ? "active" : "blocked"}')">${u.status === "blocked" ? "Разблокировать" : "Заблокировать"}</button></td>
+ </tr>`).join("");
+}
+
+async function changeUserStatus(id,status) {
+ if (!confirm("Изменить статус пользователя?")) return;
+ try {
+  const r = await api("user_status",{id,status});
+  toast(r.message || "Статус изменён");
+  await loadUsers();
+ } catch(e) { toast(e.message); }
+}
+
+async function loadSubscriptions() {
+ const r = await api("subscriptions");
+ const rows = r.data || [];
+ const tbody = document.getElementById("subsTable");
+
+ tbody.innerHTML = rows.length ? rows.map(s => `
+ <tr>
+  <td>${s.id}</td>
+  <td>${escapeHTML(s.first_name || "—")}<br><small>${escapeHTML(s.telegram_id || "")}</small></td>
+  <td>${escapeHTML(s.plan_name || "—")}</td>
+  <td><span class="status ${s.status === "active" ? "" : "off"}">${escapeHTML(s.status)}</span></td>
+  <td>${escapeHTML(s.expires_at || "—")}</td>
+  <td>${s.status === "active" ? `<button class="btn danger small" onclick="cancelSubscription(${s.id})">Отменить</button>` : "—"}</td>
+ </tr>`).join("") : '<tr><td colspan="6" class="empty">Подписок пока нет</td></tr>';
+
+ await loadPlanOptions();
+}
+
+async function loadPlanOptions() {
+ const r = await api("plans");
+ plansCache = r.data || [];
+ const select = document.getElementById("subPlanId");
+ select.innerHTML = '<option value="">Выбери тариф</option>' +
+  plansCache.filter(p => p.active).map(p =>
+   `<option value="${p.id}">${escapeHTML(p.name)} · ${p.duration_days} дней · ${p.price} ₽</option>`
+  ).join("");
+}
+
+async function createSubscription() {
+ const user_id = Number(document.getElementById("subUserId").value);
+ const plan_id = Number(document.getElementById("subPlanId").value);
+ if (!user_id || !plan_id) return toast("Укажи ID пользователя и тариф");
+ if (!confirm("Создать подписку этому пользователю?")) return;
+
+ try {
+  const r = await api("subscription_create",{user_id,plan_id});
+  toast(r.message || "Подписка создана");
+  document.getElementById("subUserId").value = "";
+  await loadSubscriptions();
+ } catch(e) { toast(e.message); }
+}
+
+async function cancelSubscription(id) {
+ if (!confirm("Отменить эту подписку?")) return;
+ try {
+  const r = await api("subscription_cancel",{id});
+  toast(r.message || "Подписка отменена");
+  await loadSubscriptions();
+ } catch(e) { toast(e.message); }
+}
+
+async function loadPayments() {
+ const r = await api("payments");
+ const rows = r.data || [];
+ document.getElementById("paymentsTable").innerHTML = rows.length ? rows.map(p => `
+ <tr>
+  <td>${p.id}</td>
+  <td>${escapeHTML(p.first_name || "—")}<br><small>${escapeHTML(p.telegram_id || "")}</small></td>
+  <td>${escapeHTML(p.amount)} ${escapeHTML(p.currency || "RUB")}</td>
+  <td>${escapeHTML(p.provider || "—")}</td>
+  <td><span class="status ${p.status === "paid" ? "" : "off"}">${escapeHTML(p.status)}</span></td>
+  <td>${escapeHTML(p.created_at || "—")}</td>
+ </tr>`).join("") : '<tr><td colspan="6" class="empty">Платежей пока нет</td></tr>';
+}
+
+async function loadPlans() {
+ const r = await api("plans");
+ plansCache = r.data || [];
+ const tbody = document.getElementById("plansTable");
+
+ tbody.innerHTML = plansCache.length ? plansCache.map(p => `
+ <tr>
+  <td>${p.id}</td><td>${escapeHTML(p.name)}</td><td>${p.duration_days}</td>
+  <td>${p.price} ₽</td>
+  <td><span class="status ${p.active ? "" : "off"}">${p.active ? "Активен" : "Выключен"}</span></td>
+  <td class="actions">
+   <button class="btn small secondary" onclick="editPlan(${p.id})">Изменить</button>
+   <button class="btn small ${p.active ? "danger" : ""}" onclick="togglePlan(${p.id},${p.active ? 0 : 1})">${p.active ? "Выключить" : "Включить"}</button>
+  </td>
+ </tr>`).join("") : '<tr><td colspan="6" class="empty">Тарифов пока нет. Создай первый тариф выше.</td></tr>';
+
+ await loadPlanOptions();
+}
+
+function editPlan(id) {
+ const p = plansCache.find(x => x.id === id);
+ if (!p) return;
+ document.getElementById("planId").value = p.id;
+ document.getElementById("planName").value = p.name;
+ document.getElementById("planDays").value = p.duration_days;
+ document.getElementById("planPrice").value = p.price;
+ document.getElementById("planFormTitle").textContent = "Изменить тариф #" + p.id;
+ window.scrollTo(0,0);
+}
+
+function resetPlanForm() {
+ document.getElementById("planId").value = "";
+ document.getElementById("planName").value = "";
+ document.getElementById("planDays").value = "";
+ document.getElementById("planPrice").value = "";
+ document.getElementById("planFormTitle").textContent = "Добавить тариф";
+}
+
+async function savePlan() {
+ const id = document.getElementById("planId").value;
+ const name = document.getElementById("planName").value.trim();
+ const duration_days = Number(document.getElementById("planDays").value);
+ const price = Number(document.getElementById("planPrice").value);
+
+ if (!name || !duration_days || !Number.isFinite(price)) return toast("Заполни все поля тарифа");
+
+ try {
+  const r = await api("plan_save",{id:id || null,name,duration_days,price});
+  toast(r.message || "Тариф сохранён");
+  resetPlanForm();
+  await loadPlans();
+ } catch(e) { toast(e.message); }
+}
+
+async function togglePlan(id,active) {
+ if (!confirm("Изменить доступность тарифа?")) return;
+ try {
+  const r = await api("plan_status",{id,active});
+  toast(r.message || "Статус тарифа изменён");
+  await loadPlans();
+ } catch(e) { toast(e.message); }
+}
+
+async function loadReferrals() {
+ const r = await api("referrals");
+ const rows = r.data || [];
+ document.getElementById("refsTable").innerHTML = rows.length ? rows.map(x => `
+ <tr><td>${x.id}</td>
+ <td>${escapeHTML(x.inviter_username || x.inviter_telegram_id || "—")}</td>
+ <td>${escapeHTML(x.invited_username || x.invited_telegram_id || "—")}</td>
+ <td>${escapeHTML(x.created_at || "—")}</td></tr>`).join("") :
+ '<tr><td colspan="4" class="empty">Рефералов пока нет</td></tr>';
+}
 
 function previewCampaign() {
  const title = document.getElementById("campaignTitle").value.trim();
@@ -489,93 +605,118 @@ function previewCampaign() {
  const button = document.getElementById("campaignButton").value.trim();
  const url = document.getElementById("campaignUrl").value.trim();
 
- if (!title || !message) {
-  alert("Заполните название и текст объявления.");
-  return;
- }
+ if (!title || !message) return toast("Заполни название и текст");
 
- document.getElementById("previewContent").textContent =
-  title + "\n\n" + message +
+ const preview = document.getElementById("campaignPreview");
+ preview.textContent = title + "\n\n" + message +
   (button ? "\n\n[" + button + "]" : "") +
   (url ? "\n" + url : "");
-
- document.getElementById("preview").style.display = "flex";
+ preview.style.display = "block";
 }
 
-function closePreview() {
- document.getElementById("preview").style.display = "none";
-}
-
-// ==========================================
-// ДЕМО-ЧЕРНОВИКИ РЕКЛАМЫ
-// ==========================================
-
-function saveCampaign() {
+async function saveCampaign() {
  const title = document.getElementById("campaignTitle").value.trim();
  const message = document.getElementById("campaignText").value.trim();
+ const button_text = document.getElementById("campaignButton").value.trim();
+ const button_url = document.getElementById("campaignUrl").value.trim();
 
- if (!title || !message) {
-  alert("Заполните название и текст объявления.");
-  return;
- }
+ if (!title || !message) return toast("Заполни название и текст");
 
- const card = document.createElement("div");
- card.className = "card";
- card.style.marginBottom = "10px";
-
- const name = document.createElement("strong");
- name.style.color = "#d5ad59";
- name.textContent = title;
-
- const body = document.createElement("p");
- body.style.color = "#aaa";
- body.style.fontSize = "12px";
- body.textContent = message;
-
- const status = document.createElement("small");
- status.textContent = "ДЕМО · ЧЕРНОВИК";
-
- card.append(name, body, status);
-
- const list = document.getElementById("campaignList");
-
- if (list.classList.contains("empty")) {
-  list.className = "";
-  list.textContent = "";
- }
-
- list.prepend(card);
-
- alert("Черновик добавлен в демонстрационный список. На сервер он пока не отправлен.");
+ try {
+  const r = await api("campaign_save",{title,message,button_text,button_url,media_type:"text"});
+  toast(r.message || "Черновик сохранён");
+  document.getElementById("campaignTitle").value = "";
+  document.getElementById("campaignText").value = "";
+  document.getElementById("campaignButton").value = "";
+  document.getElementById("campaignUrl").value = "";
+  document.getElementById("campaignPreview").style.display = "none";
+  await loadCampaigns();
+ } catch(e) { toast(e.message); }
 }
 
-// ==========================================
-// ПОИСК ПОЛЬЗОВАТЕЛЕЙ — ПОКА ДЕМО
-// ==========================================
-
-function searchUsers() {
- const value = document.getElementById("userSearch").value.trim();
- const table = document.getElementById("usersTable");
-
- table.innerHTML = "";
-
- const row = document.createElement("tr");
- const cell = document.createElement("td");
-
- cell.colSpan = 4;
- cell.className = "empty";
- cell.textContent = value
-  ? "Поиск заработает после подключения защищённого API."
-  : "Подключим список пользователей из базы данных D1";
-
- row.appendChild(cell);
- table.appendChild(row);
+async function loadCampaigns() {
+ const r = await api("campaigns");
+ const rows = r.data || [];
+ document.getElementById("campaignsTable").innerHTML = rows.length ? rows.map(c => `
+ <tr><td>${c.id}</td><td>${escapeHTML(c.title)}</td>
+ <td><span class="status">${escapeHTML(c.status)}</span></td>
+ <td>${escapeHTML(c.created_at || "—")}</td>
+ <td>${c.status === "draft" ? `<button class="btn danger small" onclick="deleteCampaign(${c.id})">Удалить</button>` : "—"}</td></tr>`).join("") :
+ '<tr><td colspan="5" class="empty">Кампаний пока нет</td></tr>';
 }
 
-// Запускаем проверку после загрузки страницы
+async function deleteCampaign(id) {
+ if (!confirm("Удалить этот черновик?")) return;
+ try {
+  const r = await api("campaign_delete",{id});
+  toast(r.message || "Черновик удалён");
+  await loadCampaigns();
+ } catch(e) { toast(e.message); }
+}
+
+async function loadAnalytics() {
+ const r = await api("analytics");
+ const d = r.data;
+ document.getElementById("aUsers").textContent = d.users ?? 0;
+ document.getElementById("aNew").textContent = d.newUsers30d ?? 0;
+ document.getElementById("aPaid").textContent = d.paidPayments ?? 0;
+ document.getElementById("aSubs").textContent = d.activeSubscriptions ?? 0;
+ document.getElementById("aRevenue").textContent =
+  Number(d.revenue || 0).toLocaleString("ru-RU") + " ₽";
+}
+
+async function loadSupport() {
+ const r = await api("support");
+ const rows = r.data || [];
+ document.getElementById("supportTable").innerHTML = rows.length ? rows.map(t => `
+ <tr>
+  <td>${t.id}</td><td>${escapeHTML(t.telegram_id || "—")}</td>
+  <td>${escapeHTML(t.message)}</td>
+  <td>${escapeHTML(t.status)}</td>
+  <td>
+   <textarea id="reply_${t.id}" placeholder="Ответ..." style="width:180px;min-height:55px;background:#090909;color:white;border:1px solid #37332b;padding:7px">${escapeHTML(t.admin_reply || "")}</textarea>
+   <button class="btn small" onclick="replySupport(${t.id})">Сохранить</button>
+  </td>
+ </tr>`).join("") : '<tr><td colspan="5" class="empty">Обращений пока нет</td></tr>';
+}
+
+async function replySupport(id) {
+ const reply = document.getElementById("reply_" + id).value.trim();
+ if (!reply) return toast("Напиши ответ");
+ try {
+  const r = await api("support_reply",{id,reply});
+  toast(r.message || "Ответ сохранён");
+  await loadSupport();
+ } catch(e) { toast(e.message); }
+}
+
+async function loadSettings() {
+ const r = await api("settings");
+ const settings = {};
+ (r.data || []).forEach(x => settings[x.key] = x.value);
+
+ document.getElementById("settingName").value = settings.service_name || "ALI VPN";
+ document.getElementById("settingSupport").value = settings.support_username || "@allishkas";
+ document.getElementById("settingMaintenance").value = settings.maintenance_mode || "false";
+}
+
+async function saveSettings() {
+ const values = [
+  ["service_name",document.getElementById("settingName").value.trim()],
+  ["support_username",document.getElementById("settingSupport").value.trim()],
+  ["maintenance_mode",document.getElementById("settingMaintenance").value]
+ ];
+
+ try {
+  for (const [key,value] of values) {
+   await api("setting_save",{key,value});
+  }
+  toast("Настройки сохранены");
+ } catch(e) { toast(e.message); }
+}
+
 authenticateAdmin();
 </script>
-
 </body>
 </html>
 
