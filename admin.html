@@ -5,11 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ALI VPN — Admin</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 :root{
---bg:#090909;--panel:#121212;--panel2:#191919;
---gold:#d5ad59;--gold2:#f0d18a;
---text:#f5f0e5;--muted:#888;--border:#30291e;
+--bg:#090909;
+--panel:#121212;
+--panel2:#191919;
+--gold:#d5ad59;
+--gold2:#f0d18a;
+--text:#f5f0e5;
+--muted:#888;
+--border:#30291e;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
@@ -36,16 +42,18 @@ main{flex:1;min-width:0}
 .topbar-title{font-size:13px;color:#aaa}
 .admin{font-size:11px;color:var(--gold);border:1px solid #554323;padding:9px 13px;border-radius:20px}
 .content{padding:25px;max-width:1300px;margin:auto}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 h1{font-size:25px;margin:0 0 8px}
 .subtitle{color:var(--muted);font-size:13px;margin-bottom:22px}
 .section-title{font-size:11px;color:var(--gold);letter-spacing:2px;margin:24px 0 13px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .card,.panel,.module{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:17px}
 .card small{font-size:11px;color:var(--muted)}
-.value{font-size:25px;font-weight:bold;margin-top:10px}
+.value{font-size:25px;font-weight:bold;margin-top:10px;overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.module{cursor:pointer}.module:hover{border-color:#80652f}
+.module{cursor:pointer}
+.module:hover{border-color:#80652f}
 .module strong{font-size:13px;display:block;margin-bottom:8px}
 .module span{font-size:11px;color:#888}
 .panel{margin-bottom:15px}
@@ -63,7 +71,9 @@ td{color:#ddd}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .field{margin-bottom:13px}
 .field label{display:block;color:#aaa;font-size:11px;margin-bottom:7px}
-.field input,.field textarea,.field select{width:100%;background:#090909;color:white;border:1px solid #37332b;border-radius:7px;padding:11px;outline:none}
+.field input,.field textarea,.field select,.toolbar input{
+width:100%;background:#090909;color:white;border:1px solid #37332b;border-radius:7px;padding:11px;outline:none
+}
 .field textarea{min-height:90px;resize:vertical}
 .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -76,17 +86,27 @@ td{color:#ddd}
 .mobile-menu{display:none;background:none;border:0;color:var(--gold);font-size:22px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#242016;border:1px solid #80652f;padding:12px 17px;border-radius:9px;color:#f5e3b8;font-size:12px;z-index:2000;display:none;max-width:90%;text-align:center}
 footer{text-align:center;color:#555;font-size:10px;padding:22px}
-@media(max-width:850px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){
+.sidebar{width:205px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:600px){
 .sidebar{display:none;position:fixed;z-index:5;top:0;bottom:0;left:0;width:250px;box-shadow:10px 0 30px #000}
-.sidebar.open{display:block}.mobile-menu{display:block}
-.topbar{padding:12px}.content{padding:18px 12px}
-.stats{gap:8px}.card{padding:12px}.value{font-size:21px}
-.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+.sidebar.open{display:block}
+.mobile-menu{display:block}
+.topbar{padding:12px}
+.content{padding:18px 12px}
+.stats{gap:8px}
+.card{padding:12px}
+.value{font-size:21px}
+.grid{grid-template-columns:1fr 1fr}
+.two{grid-template-columns:1fr}
 h1{font-size:22px}
 }
 </style>
 </head>
+
 <body>
 
 <div id="authScreen">
@@ -99,6 +119,7 @@ h1{font-size:22px}
 
 <div id="app">
 <div class="layout">
+
 <aside class="sidebar" id="sidebar">
  <div class="logo">ALI <span>VPN</span></div>
  <div class="brand-sub">ADMINISTRATION</div>
@@ -110,200 +131,247 @@ h1{font-size:22px}
   <button data-page="subscriptions">◉ Подписки</button>
   <button data-page="payments">▣ Платежи</button>
  </div>
+
  <div class="nav-title">УПРАВЛЕНИЕ</div>
  <div class="nav">
   <button data-page="plans">◇ Тарифы</button>
   <button data-page="referrals">♧ Рефералы</button>
   <button data-page="campaigns">▤ Реклама</button>
  </div>
+
  <div class="nav-title">ДОПОЛНИТЕЛЬНО</div>
  <div class="nav">
   <button data-page="analytics">▥ Аналитика</button>
   <button data-page="support">♧ Поддержка</button>
   <button data-page="settings">⚙ Настройки</button>
  </div>
- <div class="sidebar-bottom"><span class="gold">ALI VPN</span><br>Версия панели 2.0<br>Защищённый вход Telegram</div>
+
+ <div class="sidebar-bottom">
+  <span class="gold">ALI VPN</span><br>
+  Версия панели 3.0<br>
+  Защищённый вход Telegram
+ </div>
 </aside>
 
 <main>
- <div class="topbar">
-  <div style="display:flex;align-items:center;gap:12px">
-   <button class="mobile-menu" onclick="toggleMenu()">☰</button>
-   <div class="topbar-title">ALI VPN / <span id="topTitle">Обзор</span></div>
-  </div>
-  <div class="admin" id="adminBadge">● ADMIN</div>
+<div class="topbar">
+ <div style="display:flex;align-items:center;gap:12px">
+  <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+  <div class="topbar-title">ALI VPN / <span id="topTitle">Обзор</span></div>
+ </div>
+ <div class="admin" id="adminBadge">● ADMIN</div>
+</div>
+
+<div class="content">
+
+<section class="page active" id="dashboard">
+ <h1>Панель управления</h1>
+ <div class="subtitle">Статистика из базы данных ALI VPN</div>
+
+ <div class="stats">
+  <div class="card"><small>Всего пользователей</small><div class="value" id="dUsers">—</div></div>
+  <div class="card"><small>Активные подписки</small><div class="value gold" id="dSubs">—</div></div>
+  <div class="card"><small>Платежи</small><div class="value" id="dPayments">—</div></div>
+  <div class="card"><small>Рефералы</small><div class="value" id="dRefs">—</div></div>
  </div>
 
- <div class="content">
+ <div class="section-title">ВЫРУЧКА</div>
+ <div class="card">
+  <small>Платежи со статусом paid</small>
+  <div class="value gold" id="dRevenue">— ₽</div>
+ </div>
 
- <section class="page active" id="dashboard">
-  <h1>Панель управления</h1>
-  <div class="subtitle">Реальные данные из базы ALI VPN</div>
-  <div class="stats">
-   <div class="card"><small>Всего пользователей</small><div class="value" id="dUsers">—</div></div>
-   <div class="card"><small>Активные подписки</small><div class="value gold" id="dSubs">—</div></div>
-   <div class="card"><small>Платежи</small><div class="value" id="dPayments">—</div></div>
-   <div class="card"><small>Рефералы</small><div class="value" id="dRefs">—</div></div>
-  </div>
-  <div class="section-title">ВЫРУЧКА</div>
-  <div class="card"><small>Платежи со статусом paid</small><div class="value gold" id="dRevenue">— ₽</div></div>
-  <div class="section-title">БЫСТРЫЙ ДОСТУП</div>
-  <div class="grid">
-   <div class="module" onclick="showPage('users')"><strong>♙ Пользователи</strong><span>Аккаунты и блокировки</span></div>
-   <div class="module" onclick="showPage('subscriptions')"><strong>◉ Подписки</strong><span>Сроки и статусы</span></div>
-   <div class="module" onclick="showPage('campaigns')"><strong>▤ Реклама</strong><span>Рекламные черновики</span></div>
-   <div class="module" onclick="showPage('plans')"><strong>◇ Тарифы</strong><span>Цены и периоды</span></div>
-   <div class="module" onclick="showPage('payments')"><strong>▣ Платежи</strong><span>История оплат</span></div>
-   <div class="module" onclick="showPage('analytics')"><strong>▥ Аналитика</strong><span>Статистика сервиса</span></div>
-  </div>
-  <div class="actions" style="margin-top:16px"><button class="btn" onclick="loadDashboard()">Обновить статистику</button></div>
- </section>
+ <div class="section-title">БЫСТРЫЙ ДОСТУП</div>
+ <div class="grid">
+  <div class="module" onclick="showPage('users')"><strong>♙ Пользователи</strong><span>Аккаунты и блокировки</span></div>
+  <div class="module" onclick="showPage('subscriptions')"><strong>◉ Подписки</strong><span>Сроки и статусы</span></div>
+  <div class="module" onclick="showPage('campaigns')"><strong>▤ Реклама</strong><span>Рекламные кампании</span></div>
+  <div class="module" onclick="showPage('plans')"><strong>◇ Тарифы</strong><span>Цены и периоды</span></div>
+  <div class="module" onclick="showPage('payments')"><strong>▣ Платежи</strong><span>История оплат</span></div>
+  <div class="module" onclick="showPage('analytics')"><strong>▥ Аналитика</strong><span>Статистика сервиса</span></div>
+ </div>
 
- <section class="page" id="users">
-  <h1>Пользователи</h1>
-  <div class="subtitle">Поиск, просмотр и управление аккаунтами</div>
-  <div class="panel">
-   <div class="toolbar">
-    <input id="userSearch" placeholder="Telegram ID, username или имя">
-    <button class="btn" onclick="loadUsers()">Найти</button>
-    <button class="btn secondary" onclick="document.getElementById('userSearch').value='';loadUsers()">Все</button>
-   </div>
-   <div class="table-wrap"><table>
+ <div class="actions" style="margin-top:16px">
+  <button class="btn" onclick="loadDashboard()">Обновить статистику</button>
+ </div>
+</section>
+
+<section class="page" id="users">
+ <h1>Пользователи</h1>
+ <div class="subtitle">Поиск и управление аккаунтами</div>
+ <div class="panel">
+  <div class="toolbar">
+   <input id="userSearch" placeholder="Telegram ID, username или имя">
+   <button class="btn" onclick="loadUsers()">Найти</button>
+   <button class="btn secondary" onclick="clearUserSearch()">Все</button>
+  </div>
+  <div class="table-wrap">
+   <table>
     <thead><tr><th>ID</th><th>ИМЯ</th><th>TELEGRAM ID</th><th>СТАТУС</th><th>РЕКЛАМА</th><th>ДЕЙСТВИЕ</th></tr></thead>
     <tbody id="usersTable"><tr><td colspan="6" class="empty">Загрузка...</td></tr></tbody>
-   </table></div>
+   </table>
   </div>
- </section>
+ </div>
+</section>
 
- <section class="page" id="subscriptions">
-  <h1>Подписки</h1>
-  <div class="subtitle">Создание и отмена записей подписок</div>
-  <div class="panel">
-   <h3>Выдать подписку вручную</h3>
-   <div class="two">
-    <div class="field"><label>ID пользователя из таблицы пользователей</label><input id="subUserId" type="number" min="1" placeholder="Например: 1"></div>
-    <div class="field"><label>Тариф</label><select id="subPlanId"><option value="">Загрузка тарифов...</option></select></div>
-   </div>
-   <button class="btn" onclick="createSubscription()">Создать подписку</button>
-   <div class="notice">Ручная выдача создаёт запись в базе. VPN-конфигурация и реальное подключение пока не выдаются.</div>
+<section class="page" id="subscriptions">
+ <h1>Подписки</h1>
+ <div class="subtitle">Создание и отмена записей подписок</div>
+
+ <div class="panel">
+  <h3>Выдать подписку вручную</h3>
+  <div class="two">
+   <div class="field"><label>ID пользователя из таблицы пользователей</label><input id="subUserId" type="number" min="1" placeholder="Например: 1"></div>
+   <div class="field"><label>Тариф</label><select id="subPlanId"><option value="">Загрузка тарифов...</option></select></div>
   </div>
-  <div class="panel">
-   <h3>Все подписки</h3>
-   <div class="table-wrap"><table>
+  <button class="btn" onclick="createSubscription()">Создать подписку</button>
+  <div class="notice">Ручная выдача создаёт запись в базе. VPN-конфигурация и реальное подключение пока не выдаются.</div>
+ </div>
+
+ <div class="panel">
+  <h3>Все подписки</h3>
+  <div class="table-wrap">
+   <table>
     <thead><tr><th>ID</th><th>ПОЛЬЗОВАТЕЛЬ</th><th>ТАРИФ</th><th>СТАТУС</th><th>ДО</th><th>ДЕЙСТВИЕ</th></tr></thead>
     <tbody id="subsTable"><tr><td colspan="6" class="empty">Загрузка...</td></tr></tbody>
-   </table></div>
+   </table>
   </div>
- </section>
+ </div>
+</section>
 
- <section class="page" id="payments">
-  <h1>Платежи</h1>
-  <div class="subtitle">История финансовых операций</div>
-  <div class="notice">Этот раздел показывает записи из базы. Подтверждение платежей будет подключено после интеграции платёжного провайдера.</div>
-  <div class="panel"><div class="table-wrap"><table>
-   <thead><tr><th>ID</th><th>ПОЛЬЗОВАТЕЛЬ</th><th>СУММА</th><th>ПРОВАЙДЕР</th><th>СТАТУС</th><th>ДАТА</th></tr></thead>
-   <tbody id="paymentsTable"><tr><td colspan="6" class="empty">Загрузка...</td></tr></tbody>
-  </table></div></div>
- </section>
-
- <section class="page" id="plans">
-  <h1>Тарифы</h1>
-  <div class="subtitle">Создание и редактирование предложений</div>
-  <div class="panel">
-   <h3 id="planFormTitle">Добавить тариф</h3>
-   <input type="hidden" id="planId">
-   <div class="two">
-    <div class="field"><label>Название</label><input id="planName" placeholder="Месячный тариф"></div>
-    <div class="field"><label>Длительность в днях</label><input id="planDays" type="number" min="1" max="3650" placeholder="30"></div>
-   </div>
-   <div class="field"><label>Цена в рублях</label><input id="planPrice" type="number" min="0" step="0.01" placeholder="299"></div>
-   <div class="actions">
-    <button class="btn" onclick="savePlan()">Сохранить тариф</button>
-    <button class="btn secondary" onclick="resetPlanForm()">Очистить</button>
-   </div>
+<section class="page" id="payments">
+ <h1>Платежи</h1>
+ <div class="subtitle">История финансовых операций</div>
+ <div class="notice">Здесь отображаются записи из базы. Подтверждение платежей будет подключено после интеграции платёжного провайдера.</div>
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>ID</th><th>ПОЛЬЗОВАТЕЛЬ</th><th>СУММА</th><th>ПРОВАЙДЕР</th><th>СТАТУС</th><th>ДАТА</th></tr></thead>
+    <tbody id="paymentsTable"><tr><td colspan="6" class="empty">Загрузка...</td></tr></tbody>
+   </table>
   </div>
-  <div class="panel"><h3>Список тарифов</h3>
-   <div class="table-wrap"><table>
+ </div>
+</section>
+
+<section class="page" id="plans">
+ <h1>Тарифы</h1>
+ <div class="subtitle">Создание и редактирование предложений</div>
+ <div class="panel">
+  <h3 id="planFormTitle">Добавить тариф</h3>
+  <input type="hidden" id="planId">
+  <div class="two">
+   <div class="field"><label>Название</label><input id="planName" placeholder="Месячный тариф"></div>
+   <div class="field"><label>Длительность в днях</label><input id="planDays" type="number" min="1" max="3650" placeholder="30"></div>
+  </div>
+  <div class="field"><label>Цена в рублях</label><input id="planPrice" type="number" min="0" step="0.01" placeholder="299"></div>
+  <div class="actions">
+   <button class="btn" onclick="savePlan()">Сохранить тариф</button>
+   <button class="btn secondary" onclick="resetPlanForm()">Очистить</button>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>Список тарифов</h3>
+  <div class="table-wrap">
+   <table>
     <thead><tr><th>ID</th><th>НАЗВАНИЕ</th><th>ДНИ</th><th>ЦЕНА</th><th>СТАТУС</th><th>ДЕЙСТВИЕ</th></tr></thead>
     <tbody id="plansTable"><tr><td colspan="6" class="empty">Загрузка...</td></tr></tbody>
-   </table></div>
+   </table>
   </div>
- </section>
+ </div>
+</section>
 
- <section class="page" id="referrals">
-  <h1>Реферальная система</h1>
-  <div class="subtitle">Приглашения, сохранённые в базе данных</div>
-  <div class="panel"><div class="table-wrap"><table>
-   <thead><tr><th>ID</th><th>ПРИГЛАСИЛ</th><th>ПРИГЛАШЁННЫЙ</th><th>ДАТА</th></tr></thead>
-   <tbody id="refsTable"><tr><td colspan="4" class="empty">Загрузка...</td></tr></tbody>
-  </table></div></div>
- </section>
-
- <section class="page" id="campaigns">
-  <h1>Реклама и рассылки</h1>
-  <div class="subtitle">Создание и сохранение рекламных черновиков</div>
-  <div class="panel">
-   <h3>Новая кампания</h3>
-   <div class="field"><label>Название кампании</label><input id="campaignTitle" placeholder="Например: Новогодняя акция"></div>
-   <div class="field"><label>Текст объявления</label><textarea id="campaignText" placeholder="Текст для пользователей"></textarea></div>
-   <div class="two">
-    <div class="field"><label>Текст кнопки (необязательно)</label><input id="campaignButton" placeholder="Подробнее"></div>
-    <div class="field"><label>Ссылка кнопки (необязательно)</label><input id="campaignUrl" placeholder="https://example.com"></div>
-   </div>
-   <div class="actions">
-    <button class="btn" onclick="saveCampaign()">Сохранить черновик</button>
-    <button class="btn secondary" onclick="previewCampaign()">Предпросмотр</button>
-   </div>
-   <div id="campaignPreview" class="notice" style="display:none;white-space:pre-wrap"></div>
-   <div class="notice">Пока сохраняются только черновики. Реальная рассылка не запускается. Перед её подключением добавим очередь, ограничение скорости и контроль согласия пользователей.</div>
+<section class="page" id="referrals">
+ <h1>Реферальная система</h1>
+ <div class="subtitle">Приглашения, сохранённые в базе данных</div>
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>ID</th><th>ПРИГЛАСИЛ</th><th>ПРИГЛАШЁННЫЙ</th><th>ДАТА</th></tr></thead>
+    <tbody id="refsTable"><tr><td colspan="4" class="empty">Загрузка...</td></tr></tbody>
+   </table>
   </div>
-  <div class="panel"><h3>Сохранённые кампании</h3>
-   <div class="table-wrap"><table>
+ </div>
+</section>
+
+<section class="page" id="campaigns">
+ <h1>Реклама и рассылки</h1>
+ <div class="subtitle">Создание и сохранение рекламных черновиков</div>
+ <div class="panel">
+  <h3>Новая кампания</h3>
+  <div class="field"><label>Название кампании</label><input id="campaignTitle" placeholder="Например: Новогодняя акция"></div>
+  <div class="field"><label>Текст объявления</label><textarea id="campaignText" placeholder="Текст для пользователей"></textarea></div>
+  <div class="two">
+   <div class="field"><label>Текст кнопки</label><input id="campaignButton" placeholder="Подробнее"></div>
+   <div class="field"><label>Ссылка кнопки</label><input id="campaignUrl" placeholder="https://example.com"></div>
+  </div>
+  <div class="actions">
+   <button class="btn" onclick="saveCampaign()">Сохранить черновик</button>
+   <button class="btn secondary" onclick="previewCampaign()">Предпросмотр</button>
+  </div>
+  <div id="campaignPreview" class="notice" style="display:none;white-space:pre-wrap"></div>
+  <div class="notice">Сейчас сохраняются только черновики. Реальная рассылка не запускается. Перед её подключением нужны очередь, ограничение скорости и контроль согласия пользователей.</div>
+ </div>
+ <div class="panel">
+  <h3>Сохранённые кампании</h3>
+  <div class="table-wrap">
+   <table>
     <thead><tr><th>ID</th><th>НАЗВАНИЕ</th><th>СТАТУС</th><th>ДАТА</th><th>ДЕЙСТВИЕ</th></tr></thead>
     <tbody id="campaignsTable"><tr><td colspan="5" class="empty">Загрузка...</td></tr></tbody>
-   </table></div>
+   </table>
   </div>
- </section>
-
- <section class="page" id="analytics">
-  <h1>Аналитика</h1>
-  <div class="subtitle">Показатели проекта из базы данных</div>
-  <div class="stats">
-   <div class="card"><small>Всего пользователей</small><div class="value" id="aUsers">—</div></div>
-   <div class="card"><small>Новые за 30 дней</small><div class="value gold" id="aNew">—</div></div>
-   <div class="card"><small>Оплаченные платежи</small><div class="value" id="aPaid">—</div></div>
-   <div class="card"><small>Активные подписки</small><div class="value" id="aSubs">—</div></div>
-  </div>
-  <div class="panel" style="margin-top:15px"><small>Выручка по платежам со статусом paid</small><div class="value gold" id="aRevenue">— ₽</div></div>
-  <button class="btn" onclick="loadAnalytics()">Обновить</button>
- </section>
-
- <section class="page" id="support">
-  <h1>Поддержка</h1>
-  <div class="subtitle">Обращения, записанные в таблицу support_tickets</div>
-  <div class="notice">Пока бот не создаёт обращения автоматически. Ответы ниже сохраняются в базе, но отправка ответа в Telegram ещё не подключена.</div>
-  <div class="panel"><div class="table-wrap"><table>
-   <thead><tr><th>ID</th><th>TELEGRAM ID</th><th>ОБРАЩЕНИЕ</th><th>СТАТУС</th><th>ОТВЕТ</th></tr></thead>
-   <tbody id="supportTable"><tr><td colspan="5" class="empty">Загрузка...</td></tr></tbody>
-  </table></div></div>
- </section>
-
- <section class="page" id="settings">
-  <h1>Настройки</h1>
-  <div class="subtitle">Параметры проекта, сохраняемые в базе</div>
-  <div class="panel">
-   <div class="field"><label>Название сервиса</label><input id="settingName"></div>
-   <div class="field"><label>Telegram поддержки</label><input id="settingSupport"></div>
-   <div class="field"><label>Режим обслуживания</label>
-    <select id="settingMaintenance"><option value="false">Выключен</option><option value="true">Включён</option></select>
-   </div>
-   <button class="btn" onclick="saveSettings()">Сохранить настройки</button>
-   <div class="notice">Секретные ключи, токены и пароли здесь не хранятся и не показываются.</div>
-  </div>
- </section>
-
  </div>
- <footer>ALI VPN © 2026 · ADMINISTRATION SYSTEM</footer>
+</section>
+
+<section class="page" id="analytics">
+ <h1>Аналитика</h1>
+ <div class="subtitle">Показатели проекта из базы данных</div>
+ <div class="stats">
+  <div class="card"><small>Всего пользователей</small><div class="value" id="aUsers">—</div></div>
+  <div class="card"><small>Новые за 30 дней</small><div class="value gold" id="aNew">—</div></div>
+  <div class="card"><small>Оплаченные платежи</small><div class="value" id="aPaid">—</div></div>
+  <div class="card"><small>Активные подписки</small><div class="value" id="aSubs">—</div></div>
+ </div>
+ <div class="panel" style="margin-top:15px">
+  <small>Выручка по платежам со статусом paid</small>
+  <div class="value gold" id="aRevenue">— ₽</div>
+ </div>
+ <button class="btn" onclick="loadAnalytics()">Обновить</button>
+</section>
+
+<section class="page" id="support">
+ <h1>Поддержка</h1>
+ <div class="subtitle">Обращения пользователей</div>
+ <div class="notice">Для работы этого раздела в базе должна существовать таблица support_tickets.</div>
+ <div class="panel">
+  <div class="table-wrap">
+   <table>
+    <thead><tr><th>ID</th><th>TELEGRAM ID</th><th>ОБРАЩЕНИЕ</th><th>СТАТУС</th><th>ОТВЕТ</th></tr></thead>
+    <tbody id="supportTable"><tr><td colspan="5" class="empty">Загрузка...</td></tr></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <h1>Настройки</h1>
+ <div class="subtitle">Параметры проекта, сохраняемые в базе</div>
+ <div class="panel">
+  <div class="field"><label>Название сервиса</label><input id="settingName"></div>
+  <div class="field"><label>Telegram поддержки</label><input id="settingSupport"></div>
+  <div class="field">
+   <label>Режим обслуживания</label>
+   <select id="settingMaintenance">
+    <option value="false">Выключен</option>
+    <option value="true">Включён</option>
+   </select>
+  </div>
+  <button class="btn" onclick="saveSettings()">Сохранить настройки</button>
+  <div class="notice">Секретные ключи, токены и пароли здесь не хранятся и не показываются.</div>
+ </div>
+</section>
+
+</div>
+<footer>ALI VPN © 2026 · ADMINISTRATION SYSTEM</footer>
 </main>
 </div>
 </div>
@@ -314,17 +382,28 @@ h1{font-size:22px}
 const API_URL = "https://ali-vpn-bot.alishkassss1211.workers.dev";
 let initData = "";
 let plansCache = [];
+let toastTimer = null;
 
 const titles = {
- dashboard:"Обзор",users:"Пользователи",subscriptions:"Подписки",
- payments:"Платежи",plans:"Тарифы",referrals:"Рефералы",
- campaigns:"Реклама",analytics:"Аналитика",support:"Поддержка",
+ dashboard:"Обзор",
+ users:"Пользователи",
+ subscriptions:"Подписки",
+ payments:"Платежи",
+ plans:"Тарифы",
+ referrals:"Рефералы",
+ campaigns:"Реклама",
+ analytics:"Аналитика",
+ support:"Поддержка",
  settings:"Настройки"
 };
 
 function escapeHTML(value) {
  return String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  })[c]);
 }
 
@@ -332,29 +411,50 @@ function toast(message) {
  const el = document.getElementById("toast");
  el.textContent = message;
  el.style.display = "block";
- clearTimeout(window.toastTimer);
- window.toastTimer = setTimeout(() => el.style.display = "none", 3200);
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => {
+  el.style.display = "none";
+ }, 3200);
 }
 
+/*
+ Авторизация: /api/admin/auth
+ Остальные действия: /api/admin
+ В обоих случаях initData проверяется Worker.
+*/
 async function api(action, extra = {}) {
- const response = await fetch(API_URL + "/api/admin/" + action, {
+ const endpoint = action === "auth"
+  ? "/api/admin/auth"
+  : "/api/admin";
+
+ const response = await fetch(API_URL + endpoint, {
   method:"POST",
   headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({initData, action, ...extra})
+  body:JSON.stringify({
+   initData,
+   action,
+   ...extra
+  })
  });
 
  let result;
- try { result = await response.json(); }
- catch { throw new Error("Сервер вернул некорректный ответ"); }
+
+ try {
+  result = await response.json();
+ } catch {
+  throw new Error("Сервер вернул некорректный ответ");
+ }
 
  if (!response.ok || !result.ok) {
   throw new Error(result.error || "Ошибка сервера");
  }
+
  return result;
 }
 
 async function authenticateAdmin() {
  const message = document.getElementById("authMessage");
+
  try {
   if (!window.Telegram || !Telegram.WebApp) {
    throw new Error("Открой панель через Telegram командой /admin.");
@@ -363,6 +463,7 @@ async function authenticateAdmin() {
   const tg = Telegram.WebApp;
   tg.ready();
   tg.expand();
+
   initData = tg.initData;
 
   if (!initData) {
@@ -370,18 +471,23 @@ async function authenticateAdmin() {
   }
 
   const result = await api("auth");
+
   document.getElementById("app").style.display = "block";
   document.getElementById("authScreen").style.display = "none";
+
   document.getElementById("adminBadge").textContent =
    "● ADMIN · " + (result.user?.first_name || "ADMIN");
 
   await loadDashboard();
- } catch (error) {
+
+ } catch(error) {
   message.textContent = error.message;
+
   const retry = document.createElement("button");
   retry.className = "btn";
   retry.textContent = "Проверить ещё раз";
   retry.onclick = () => location.reload();
+
   message.appendChild(document.createElement("br"));
   message.appendChild(retry);
  }
@@ -395,6 +501,7 @@ function showPage(id) {
  if (!page) return;
 
  page.classList.add("active");
+
  const button = document.querySelector('[data-page="' + id + '"]');
  if (button) button.classList.add("active");
 
@@ -402,12 +509,22 @@ function showPage(id) {
  document.getElementById("sidebar").classList.remove("open");
 
  const loaders = {
-  dashboard:loadDashboard,users:loadUsers,subscriptions:loadSubscriptions,
-  payments:loadPayments,plans:loadPlans,referrals:loadReferrals,
-  campaigns:loadCampaigns,analytics:loadAnalytics,support:loadSupport,
+  dashboard:loadDashboard,
+  users:loadUsers,
+  subscriptions:loadSubscriptions,
+  payments:loadPayments,
+  plans:loadPlans,
+  referrals:loadReferrals,
+  campaigns:loadCampaigns,
+  analytics:loadAnalytics,
+  support:loadSupport,
   settings:loadSettings
  };
- if (loaders[id]) loaders[id]().catch(e => toast(e.message));
+
+ if (loaders[id]) {
+  loaders[id]().catch(e => toast(e.message));
+ }
+
  window.scrollTo(0,0);
 }
 
@@ -421,12 +538,15 @@ function toggleMenu() {
 
 async function loadDashboard() {
  const r = await api("dashboard");
- const d = r.data;
+ const d = r.data || {};
+
  document.getElementById("dUsers").textContent = d.users ?? 0;
  document.getElementById("dSubs").textContent = d.activeSubscriptions ?? 0;
  document.getElementById("dPayments").textContent = d.payments ?? 0;
  document.getElementById("dRefs").textContent = d.referrals ?? 0;
- document.getElementById("dRevenue").textContent = Number(d.revenue || 0).toLocaleString("ru-RU") + " ₽";
+
+ document.getElementById("dRevenue").textContent =
+  Number(d.revenue || 0).toLocaleString("ru-RU") + " ₽";
 }
 
 async function loadUsers() {
@@ -442,22 +562,35 @@ async function loadUsers() {
 
  tbody.innerHTML = rows.map(u => `
  <tr>
-  <td>${u.id}</td>
+  <td>${escapeHTML(u.id)}</td>
   <td>${escapeHTML(u.first_name || "—")}<br><small>@${escapeHTML(u.username || "—")}</small></td>
   <td>${escapeHTML(u.telegram_id)}</td>
   <td><span class="status ${u.status === "blocked" ? "off" : ""}">${escapeHTML(u.status)}</span></td>
   <td>${u.marketing_opt_in ? "Да" : "Нет"}</td>
-  <td><button class="btn small ${u.status === "blocked" ? "" : "danger"}" onclick="changeUserStatus(${u.id},'${u.status === "blocked" ? "active" : "blocked"}')">${u.status === "blocked" ? "Разблокировать" : "Заблокировать"}</button></td>
+  <td>
+   <button class="btn small ${u.status === "blocked" ? "" : "danger"}"
+   onclick="changeUserStatus(${Number(u.id)},'${u.status === "blocked" ? "active" : "blocked"}')">
+   ${u.status === "blocked" ? "Разблокировать" : "Заблокировать"}
+   </button>
+  </td>
  </tr>`).join("");
+}
+
+function clearUserSearch() {
+ document.getElementById("userSearch").value = "";
+ loadUsers().catch(e => toast(e.message));
 }
 
 async function changeUserStatus(id,status) {
  if (!confirm("Изменить статус пользователя?")) return;
+
  try {
   const r = await api("user_status",{id,status});
   toast(r.message || "Статус изменён");
   await loadUsers();
- } catch(e) { toast(e.message); }
+ } catch(e) {
+  toast(e.message);
+ }
 }
 
 async function loadSubscriptions() {
@@ -467,13 +600,16 @@ async function loadSubscriptions() {
 
  tbody.innerHTML = rows.length ? rows.map(s => `
  <tr>
-  <td>${s.id}</td>
+  <td>${escapeHTML(s.id)}</td>
   <td>${escapeHTML(s.first_name || "—")}<br><small>${escapeHTML(s.telegram_id || "")}</small></td>
   <td>${escapeHTML(s.plan_name || "—")}</td>
   <td><span class="status ${s.status === "active" ? "" : "off"}">${escapeHTML(s.status)}</span></td>
   <td>${escapeHTML(s.expires_at || "—")}</td>
-  <td>${s.status === "active" ? `<button class="btn danger small" onclick="cancelSubscription(${s.id})">Отменить</button>` : "—"}</td>
- </tr>`).join("") : '<tr><td colspan="6" class="empty">Подписок пока нет</td></tr>';
+  <td>${s.status === "active"
+   ? `<button class="btn danger small" onclick="cancelSubscription(${Number(s.id)})">Отменить</button>`
+   : "—"}</td>
+ </tr>`).join("") :
+ '<tr><td colspan="6" class="empty">Подписок пока нет</td></tr>';
 
  await loadPlanOptions();
 }
@@ -481,17 +617,23 @@ async function loadSubscriptions() {
 async function loadPlanOptions() {
  const r = await api("plans");
  plansCache = r.data || [];
+
  const select = document.getElementById("subPlanId");
+
  select.innerHTML = '<option value="">Выбери тариф</option>' +
-  plansCache.filter(p => p.active).map(p =>
-   `<option value="${p.id}">${escapeHTML(p.name)} · ${p.duration_days} дней · ${p.price} ₽</option>`
+  plansCache.filter(p => Number(p.active) === 1).map(p =>
+   `<option value="${Number(p.id)}">${escapeHTML(p.name)} · ${p.duration_days} дней · ${p.price} ₽</option>`
   ).join("");
 }
 
 async function createSubscription() {
  const user_id = Number(document.getElementById("subUserId").value);
  const plan_id = Number(document.getElementById("subPlanId").value);
- if (!user_id || !plan_id) return toast("Укажи ID пользователя и тариф");
+
+ if (!user_id || !plan_id) {
+  return toast("Укажи ID пользователя и тариф");
+ }
+
  if (!confirm("Создать подписку этому пользователю?")) return;
 
  try {
@@ -499,30 +641,37 @@ async function createSubscription() {
   toast(r.message || "Подписка создана");
   document.getElementById("subUserId").value = "";
   await loadSubscriptions();
- } catch(e) { toast(e.message); }
+ } catch(e) {
+  toast(e.message);
+ }
 }
 
 async function cancelSubscription(id) {
  if (!confirm("Отменить эту подписку?")) return;
+
  try {
   const r = await api("subscription_cancel",{id});
   toast(r.message || "Подписка отменена");
   await loadSubscriptions();
- } catch(e) { toast(e.message); }
+ } catch(e) {
+  toast(e.message);
+ }
 }
 
 async function loadPayments() {
  const r = await api("payments");
  const rows = r.data || [];
+
  document.getElementById("paymentsTable").innerHTML = rows.length ? rows.map(p => `
  <tr>
-  <td>${p.id}</td>
+  <td>${escapeHTML(p.id)}</td>
   <td>${escapeHTML(p.first_name || "—")}<br><small>${escapeHTML(p.telegram_id || "")}</small></td>
   <td>${escapeHTML(p.amount)} ${escapeHTML(p.currency || "RUB")}</td>
   <td>${escapeHTML(p.provider || "—")}</td>
   <td><span class="status ${p.status === "paid" ? "" : "off"}">${escapeHTML(p.status)}</span></td>
   <td>${escapeHTML(p.created_at || "—")}</td>
- </tr>`).join("") : '<tr><td colspan="6" class="empty">Платежей пока нет</td></tr>';
+ </tr>`).join("") :
+ '<tr><td colspan="6" class="empty">Платежей пока нет</td></tr>';
 }
 
 async function loadPlans() {
@@ -532,26 +681,33 @@ async function loadPlans() {
 
  tbody.innerHTML = plansCache.length ? plansCache.map(p => `
  <tr>
-  <td>${p.id}</td><td>${escapeHTML(p.name)}</td><td>${p.duration_days}</td>
-  <td>${p.price} ₽</td>
-  <td><span class="status ${p.active ? "" : "off"}">${p.active ? "Активен" : "Выключен"}</span></td>
+  <td>${escapeHTML(p.id)}</td>
+  <td>${escapeHTML(p.name)}</td>
+  <td>${escapeHTML(p.duration_days)}</td>
+  <td>${escapeHTML(p.price)} ₽</td>
+  <td><span class="status ${Number(p.active) ? "" : "off"}">${Number(p.active) ? "Активен" : "Выключен"}</span></td>
   <td class="actions">
-   <button class="btn small secondary" onclick="editPlan(${p.id})">Изменить</button>
-   <button class="btn small ${p.active ? "danger" : ""}" onclick="togglePlan(${p.id},${p.active ? 0 : 1})">${p.active ? "Выключить" : "Включить"}</button>
+   <button class="btn small secondary" onclick="editPlan(${Number(p.id)})">Изменить</button>
+   <button class="btn small ${Number(p.active) ? "danger" : ""}" onclick="togglePlan(${Number(p.id)},${Number(p.active) ? 0 : 1})">
+   ${Number(p.active) ? "Выключить" : "Включить"}
+   </button>
   </td>
- </tr>`).join("") : '<tr><td colspan="6" class="empty">Тарифов пока нет. Создай первый тариф выше.</td></tr>';
+ </tr>`).join("") :
+ '<tr><td colspan="6" class="empty">Тарифов пока нет. Создай первый тариф выше.</td></tr>';
 
  await loadPlanOptions();
 }
 
 function editPlan(id) {
- const p = plansCache.find(x => x.id === id);
+ const p = plansCache.find(x => Number(x.id) === Number(id));
  if (!p) return;
+
  document.getElementById("planId").value = p.id;
  document.getElementById("planName").value = p.name;
  document.getElementById("planDays").value = p.duration_days;
  document.getElementById("planPrice").value = p.price;
  document.getElementById("planFormTitle").textContent = "Изменить тариф #" + p.id;
+
  window.scrollTo(0,0);
 }
 
@@ -569,33 +725,43 @@ async function savePlan() {
  const duration_days = Number(document.getElementById("planDays").value);
  const price = Number(document.getElementById("planPrice").value);
 
- if (!name || !duration_days || !Number.isFinite(price)) return toast("Заполни все поля тарифа");
+ if (!name || !duration_days || !Number.isFinite(price) || price < 0) {
+  return toast("Заполни все поля тарифа корректно");
+ }
 
  try {
   const r = await api("plan_save",{id:id || null,name,duration_days,price});
   toast(r.message || "Тариф сохранён");
   resetPlanForm();
   await loadPlans();
- } catch(e) { toast(e.message); }
+ } catch(e) {
+  toast(e.message);
+ }
 }
 
 async function togglePlan(id,active) {
  if (!confirm("Изменить доступность тарифа?")) return;
+
  try {
   const r = await api("plan_status",{id,active});
   toast(r.message || "Статус тарифа изменён");
   await loadPlans();
- } catch(e) { toast(e.message); }
+ } catch(e) {
+  toast(e.message);
+ }
 }
 
 async function loadReferrals() {
  const r = await api("referrals");
  const rows = r.data || [];
+
  document.getElementById("refsTable").innerHTML = rows.length ? rows.map(x => `
- <tr><td>${x.id}</td>
- <td>${escapeHTML(x.inviter_username || x.inviter_telegram_id || "—")}</td>
- <td>${escapeHTML(x.invited_username || x.invited_telegram_id || "—")}</td>
- <td>${escapeHTML(x.created_at || "—")}</td></tr>`).join("") :
+ <tr>
+  <td>${escapeHTML(x.id)}</td>
+  <td>${escapeHTML(x.inviter_username || x.inviter_telegram_id || "—")}</td>
+  <td>${escapeHTML(x.invited_username || x.invited_telegram_id || "—")}</td>
+  <td>${escapeHTML(x.created_at || "—")}</td>
+ </tr>`).join("") :
  '<tr><td colspan="4" class="empty">Рефералов пока нет</td></tr>';
 }
 
@@ -605,12 +771,16 @@ function previewCampaign() {
  const button = document.getElementById("campaignButton").value.trim();
  const url = document.getElementById("campaignUrl").value.trim();
 
- if (!title || !message) return toast("Заполни название и текст");
+ if (!title || !message) {
+  return toast("Заполни название и текст");
+ }
 
  const preview = document.getElementById("campaignPreview");
+
  preview.textContent = title + "\n\n" + message +
   (button ? "\n\n[" + button + "]" : "") +
   (url ? "\n" + url : "");
+
  preview.style.display = "block";
 }
 
@@ -620,47 +790,71 @@ async function saveCampaign() {
  const button_text = document.getElementById("campaignButton").value.trim();
  const button_url = document.getElementById("campaignUrl").value.trim();
 
- if (!title || !message) return toast("Заполни название и текст");
+ if (!title || !message) {
+  return toast("Заполни название и текст");
+ }
 
  try {
-  const r = await api("campaign_save",{title,message,button_text,button_url,media_type:"text"});
+  const r = await api("campaign_save",{
+   title,
+   message,
+   button_text,
+   button_url,
+   media_type:"text"
+  });
+
   toast(r.message || "Черновик сохранён");
+
   document.getElementById("campaignTitle").value = "";
   document.getElementById("campaignText").value = "";
   document.getElementById("campaignButton").value = "";
   document.getElementById("campaignUrl").value = "";
   document.getElementById("campaignPreview").style.display = "none";
+
   await loadCampaigns();
- } catch(e) { toast(e.message); }
+ } catch(e) {
+  toast(e.message);
+ }
 }
 
 async function loadCampaigns() {
  const r = await api("campaigns");
  const rows = r.data || [];
+
  document.getElementById("campaignsTable").innerHTML = rows.length ? rows.map(c => `
- <tr><td>${c.id}</td><td>${escapeHTML(c.title)}</td>
- <td><span class="status">${escapeHTML(c.status)}</span></td>
- <td>${escapeHTML(c.created_at || "—")}</td>
- <td>${c.status === "draft" ? `<button class="btn danger small" onclick="deleteCampaign(${c.id})">Удалить</button>` : "—"}</td></tr>`).join("") :
+ <tr>
+  <td>${escapeHTML(c.id)}</td>
+  <td>${escapeHTML(c.title)}</td>
+  <td><span class="status">${escapeHTML(c.status)}</span></td>
+  <td>${escapeHTML(c.created_at || "—")}</td>
+  <td>${c.status === "draft"
+   ? `<button class="btn danger small" onclick="deleteCampaign(${Number(c.id)})">Удалить</button>`
+   : "—"}</td>
+ </tr>`).join("") :
  '<tr><td colspan="5" class="empty">Кампаний пока нет</td></tr>';
 }
 
 async function deleteCampaign(id) {
  if (!confirm("Удалить этот черновик?")) return;
+
  try {
   const r = await api("campaign_delete",{id});
   toast(r.message || "Черновик удалён");
   await loadCampaigns();
- } catch(e) { toast(e.message); }
+ } catch(e) {
+  toast(e.message);
+ }
 }
 
 async function loadAnalytics() {
  const r = await api("analytics");
- const d = r.data;
+ const d = r.data || {};
+
  document.getElementById("aUsers").textContent = d.users ?? 0;
  document.getElementById("aNew").textContent = d.newUsers30d ?? 0;
  document.getElementById("aPaid").textContent = d.paidPayments ?? 0;
  document.getElementById("aSubs").textContent = d.activeSubscriptions ?? 0;
+
  document.getElementById("aRevenue").textContent =
   Number(d.revenue || 0).toLocaleString("ru-RU") + " ₽";
 }
@@ -668,32 +862,41 @@ async function loadAnalytics() {
 async function loadSupport() {
  const r = await api("support");
  const rows = r.data || [];
+
  document.getElementById("supportTable").innerHTML = rows.length ? rows.map(t => `
  <tr>
-  <td>${t.id}</td><td>${escapeHTML(t.telegram_id || "—")}</td>
-  <td>${escapeHTML(t.message)}</td>
-  <td>${escapeHTML(t.status)}</td>
+  <td>${escapeHTML(t.id)}</td>
+  <td>${escapeHTML(t.telegram_id || "—")}</td>
+  <td>${escapeHTML(t.message || "")}</td>
+  <td>${escapeHTML(t.status || "")}</td>
   <td>
-   <textarea id="reply_${t.id}" placeholder="Ответ..." style="width:180px;min-height:55px;background:#090909;color:white;border:1px solid #37332b;padding:7px">${escapeHTML(t.admin_reply || "")}</textarea>
-   <button class="btn small" onclick="replySupport(${t.id})">Сохранить</button>
+   <textarea id="reply_${Number(t.id)}" placeholder="Ответ..." style="width:180px;min-height:55px;background:#090909;color:white;border:1px solid #37332b;padding:7px">${escapeHTML(t.admin_reply || "")}</textarea>
+   <button class="btn small" onclick="replySupport(${Number(t.id)})">Сохранить</button>
   </td>
- </tr>`).join("") : '<tr><td colspan="5" class="empty">Обращений пока нет</td></tr>';
+ </tr>`).join("") :
+ '<tr><td colspan="5" class="empty">Обращений пока нет</td></tr>';
 }
 
 async function replySupport(id) {
  const reply = document.getElementById("reply_" + id).value.trim();
  if (!reply) return toast("Напиши ответ");
+
  try {
   const r = await api("support_reply",{id,reply});
   toast(r.message || "Ответ сохранён");
   await loadSupport();
- } catch(e) { toast(e.message); }
+ } catch(e) {
+  toast(e.message);
+ }
 }
 
 async function loadSettings() {
  const r = await api("settings");
  const settings = {};
- (r.data || []).forEach(x => settings[x.key] = x.value);
+
+ (r.data || []).forEach(x => {
+  settings[x.key] = x.value;
+ });
 
  document.getElementById("settingName").value = settings.service_name || "ALI VPN";
  document.getElementById("settingSupport").value = settings.support_username || "@allishkas";
@@ -711,12 +914,14 @@ async function saveSettings() {
   for (const [key,value] of values) {
    await api("setting_save",{key,value});
   }
+
   toast("Настройки сохранены");
- } catch(e) { toast(e.message); }
+ } catch(e) {
+  toast(e.message);
+ }
 }
 
 authenticateAdmin();
 </script>
 </body>
 </html>
-
