@@ -1,105 +1,439 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#090909">
-<title>ALI VPN</title>
+<title>ALI VPN — Premium Access</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
+:root{
+ --bg:#090909;
+ --card:#141414;
+ --card2:#1b1b1b;
+ --gold:#d6b36b;
+ --gold2:#f0d69b;
+ --text:#f5f0e5;
+ --muted:#858078;
+ --line:rgba(214,179,107,.17);
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#302719,#090909 65%);color:#f5eddb;font-family:Arial,sans-serif}
-main{max-width:500px;margin:auto;padding:28px 19px}
-header{text-align:center;padding:25px 0}
-.logo{width:70px;height:70px;border:1px solid #d8b66a;border-radius:20px;display:grid;place-items:center;margin:auto;color:#e3c47d;font-size:30px;font-weight:bold}
-h1{letter-spacing:5px;margin:15px 0 7px}
-.sub{font-size:11px;color:#a89c83;letter-spacing:2px}
-.panel{background:#17140f;border:1px solid #51432a;border-radius:18px;padding:20px;margin-bottom:14px}
-h2{font-size:17px}
-p{color:#aaa08e;font-size:13px;line-height:1.6}
-button{cursor:pointer}
-.primary{width:100%;padding:16px;border:0;border-radius:13px;background:linear-gradient(100deg,#c8a45b,#f0d38d);font-weight:bold;color:#17130b;font-size:15px;margin-top:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tile{background:#17140f;border:1px solid #493c27;color:#f5eddb;border-radius:15px;padding:18px 12px;text-align:left;min-height:100px;font-weight:bold}
-.tile span{display:block;color:#d8b66a;font-size:22px;margin-bottom:12px}
-#content{display:none;margin-top:15px}
-.gold{color:#d8b66a}
-.link{overflow-wrap:anywhere;background:#0b0b0b;padding:12px;border-radius:10px;font-size:12px;color:#e3c47d}
-.back{background:none;color:#d8b66a;border:0;padding:12px 0}
-ul{padding-left:20px;color:#c9bd9e;font-size:13px;line-height:1.9}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 50% -15%,rgba(160,119,49,.19),transparent 48%),
+ var(--bg);
+ color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ min-height:100vh;
+}
+button{font:inherit;cursor:pointer}
+main{
+ width:100%;
+ max-width:500px;
+ margin:auto;
+ padding:20px 19px 110px;
+}
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px 2px 27px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+ width:43px;height:43px;
+ border:1px solid rgba(214,179,107,.65);
+ border-radius:14px;
+ display:grid;place-items:center;
+ color:var(--gold2);
+ font-size:22px;font-weight:800;
+ background:linear-gradient(145deg,#282116,#101010);
+ box-shadow:0 0 25px rgba(214,179,107,.08);
+}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:3px}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.status{
+ border:1px solid var(--line);
+ border-radius:30px;
+ padding:8px 11px;
+ font-size:10px;
+ color:var(--gold2);
+ letter-spacing:1px;
+}
+.hero{
+ position:relative;overflow:hidden;
+ border:1px solid var(--line);
+ border-radius:25px;
+ padding:26px 22px 23px;
+ background:
+ radial-gradient(circle at 100% 0%,rgba(214,179,107,.16),transparent 45%),
+ linear-gradient(145deg,#211c14,#141414 65%);
+ margin-bottom:17px;
+}
+.hero:after{
+ content:"A";
+ position:absolute;
+ right:8px;top:15px;
+ font-size:145px;font-weight:900;
+ line-height:1;
+ color:rgba(214,179,107,.045);
+ pointer-events:none;
+}
+.eyebrow{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:2.5px;
+ font-weight:700;
+}
+.hero h1{
+ position:relative;z-index:1;
+ font-size:31px;line-height:1.16;
+ letter-spacing:-1px;
+ margin:17px 0 10px;
+ max-width:310px;
+}
+.hero p{
+ color:#a59d90;
+ font-size:13px;
+ line-height:1.7;
+ max-width:280px;
+ margin:0;
+}
+.primary{
+ position:relative;z-index:1;
+ width:100%;
+ border:0;border-radius:13px;
+ background:linear-gradient(110deg,#b9934e,#f0d69b);
+ color:#17120a;
+ font-weight:800;
+ font-size:13px;
+ letter-spacing:.5px;
+ padding:16px;
+ margin-top:23px;
+ box-shadow:0 7px 25px rgba(214,179,107,.13);
+ transition:.2s;
+}
+.primary:active{transform:scale(.98)}
+.section-head{
+ display:flex;justify-content:space-between;align-items:center;
+ margin:27px 2px 13px;
+}
+.section-head h2{font-size:16px;margin:0;font-weight:700}
+.section-head span{font-size:10px;color:var(--muted)}
+.features{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:11px;
+}
+.feature{
+ border:1px solid rgba(255,255,255,.065);
+ background:linear-gradient(145deg,#191919,#111);
+ border-radius:17px;
+ padding:16px;
+ min-height:112px;
+ text-align:left;
+ color:var(--text);
+ transition:.2s;
+}
+.feature:active{transform:scale(.98)}
+.feature-icon{
+ width:34px;height:34px;
+ display:grid;place-items:center;
+ border-radius:11px;
+ background:rgba(214,179,107,.10);
+ color:var(--gold);
+ font-size:18px;
+ margin-bottom:12px;
+}
+.feature-title{font-size:12px;font-weight:700}
+.feature-desc{font-size:10px;color:var(--muted);margin-top:5px}
+.info{
+ border:1px solid rgba(255,255,255,.06);
+ background:#121212;
+ border-radius:18px;
+ padding:17px;
+ margin-top:18px;
+}
+.info-row{display:flex;gap:12px;align-items:center}
+.info-icon{font-size:20px;color:var(--gold)}
+.info strong{font-size:12px}
+.info p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+#content{
+ display:none;
+ margin-top:18px;
+ border:1px solid var(--line);
+ border-radius:20px;
+ padding:20px;
+ background:linear-gradient(145deg,#191711,#121212);
+ animation:appear .25s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.back{
+ background:none;border:0;
+ color:var(--gold);
+ padding:0 0 17px;
+ font-size:12px;
+}
+#details h2{font-size:19px;margin:0 0 13px}
+#details p{font-size:13px;color:#a49d91;line-height:1.7}
+.gold{color:var(--gold2)}
+.link{
+ overflow-wrap:anywhere;
+ background:#090909;
+ border:1px solid var(--line);
+ padding:13px;
+ border-radius:11px;
+ font-size:11px;
+ color:var(--gold2);
+ margin:13px 0;
+}
+ul{padding-left:19px;color:#b8b0a2;font-size:12px;line-height:2}
+.secondary{
+ width:100%;padding:14px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:#191711;
+ color:var(--gold2);
+ font-weight:700;
+ margin-top:10px;
+}
+.bottom-nav{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ z-index:10;
+ background:rgba(12,12,12,.94);
+ backdrop-filter:blur(20px);
+ border-top:1px solid rgba(255,255,255,.07);
+ padding:11px 8px calc(11px + env(safe-area-inset-bottom));
+ display:flex;justify-content:center;
+}
+.nav-inner{
+ width:100%;max-width:470px;
+ display:grid;grid-template-columns:repeat(4,1fr);
+}
+.nav-item{
+ border:0;background:none;color:#777;
+ font-size:9px;
+ display:flex;flex-direction:column;
+ align-items:center;gap:5px;
+}
+.nav-item b{font-size:19px;font-weight:400}
+.nav-item.active{color:var(--gold2)}
+.footer{
+ text-align:center;
+ color:#5f5a51;
+ font-size:9px;
+ letter-spacing:2px;
+ margin-top:29px;
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
-<div class="logo">A</div>
-<h1>ALI VPN</h1>
-<div class="sub">PRIVATE ACCESS · SIMPLE CONNECTION</div>
+ <div class="brand">
+  <div class="logo">A</div>
+  <div>
+   <div class="brand-name">ALI VPN</div>
+   <div class="brand-sub">PREMIUM ACCESS</div>
+  </div>
+ </div>
+ <div class="status">PRIVATE ACCESS</div>
 </header>
 
-<section class="panel">
-<h2>Твой личный VPN</h2>
-<p>Приватный доступ для тебя и твоих друзей.</p>
-<button class="primary" onclick="show('vpn')">Получить VPN</button>
+<section class="hero">
+ <div class="eyebrow">YOUR DIGITAL FREEDOM</div>
+ <h1>Интернет<br>без границ.</h1>
+ <p>Безопасное и комфортное подключение. Твой доступ к свободному интернету в одном приложении.</p>
+ <button class="primary" onclick="show('vpn')">
+  ПОЛУЧИТЬ ДОСТУП&nbsp; →
+ </button>
 </section>
 
-<div class="grid">
-<button class="tile" onclick="show('subscription')"><span>◈</span>Моя подписка</button>
-<button class="tile" onclick="show('instructions')"><span>⌘</span>Инструкция подключения</button>
-<button class="tile" onclick="show('referral')"><span>♧</span>Пригласить друга</button>
-<button class="tile" onclick="support()"><span>✉</span>Поддержка</button>
+<div class="section-head">
+ <h2>Личный кабинет</h2>
+ <span>ALI VPN MEMBER</span>
 </div>
 
-<section id="content" class="panel">
-<button class="back" onclick="closePanel()">← Назад</button>
-<div id="details"></div>
+<div class="features">
+ <button class="feature" onclick="show('subscription')">
+  <div class="feature-icon">◈</div>
+  <div class="feature-title">Моя подписка</div>
+  <div class="feature-desc">Тариф и срок действия</div>
+ </button>
+
+ <button class="feature" onclick="show('instructions')">
+  <div class="feature-icon">⌘</div>
+  <div class="feature-title">Подключение</div>
+  <div class="feature-desc">Инструкции для устройств</div>
+ </button>
+
+ <button class="feature" onclick="show('referral')">
+  <div class="feature-icon">♧</div>
+  <div class="feature-title">Пригласить друга</div>
+  <div class="feature-desc">Твоя персональная ссылка</div>
+ </button>
+
+ <button class="feature" onclick="support()">
+  <div class="feature-icon">✉</div>
+  <div class="feature-title">Поддержка</div>
+  <div class="feature-desc">Мы готовы помочь</div>
+ </button>
+</div>
+
+<section class="info">
+ <div class="info-row">
+  <div class="info-icon">✦</div>
+  <div>
+   <strong>ALI VPN — твой приватный доступ</strong>
+   <p>Управляй подпиской, получай инструкции и обращайся в поддержку прямо здесь.</p>
+  </div>
+ </div>
 </section>
+
+<section id="content">
+ <button class="back" onclick="closePanel()">← Назад</button>
+ <div id="details"></div>
+</section>
+
+<div class="footer">ALI VPN · PRIVATE ACCESS</div>
 </main>
+
+<nav class="bottom-nav">
+ <div class="nav-inner">
+  <button class="nav-item active" onclick="goHome(this)">
+   <b>⌂</b>Главная
+  </button>
+  <button class="nav-item" onclick="show('subscription',this)">
+   <b>◈</b>Подписка
+  </button>
+  <button class="nav-item" onclick="show('referral',this)">
+   <b>♧</b>Друзья
+  </button>
+  <button class="nav-item" onclick="support()">
+   <b>✉</b>Поддержка
+  </button>
+ </div>
+</nav>
 
 <script>
 const tg=window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
+if(tg){
+ tg.ready();
+ tg.expand();
+ try{tg.setHeaderColor('#090909');tg.setBackgroundColor('#090909');}catch(e){}
+}
 
-function show(page){
+window.referralLink='';
+
+function show(page,navButton){
  const box=document.getElementById('content');
  const d=document.getElementById('details');
  box.style.display='block';
 
+ document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+ if(navButton)navButton.classList.add('active');
+
  if(page==='vpn'){
- d.innerHTML='<h2>Получить VPN</h2><p>VPN-сервер ещё подключается. Персональный доступ появится после настройки сервера.</p>';
+  d.innerHTML=`
+   <h2>Получить VPN</h2>
+   <p>Сейчас мы готовим инфраструктуру ALI VPN. Персональный доступ появится после запуска VPN-сервера.</p>
+   <div class="link">Статус: подготовка сервиса</div>
+   <p>Следи за обновлениями — здесь появится возможность подключить устройство.</p>`;
  }
+
  if(page==='subscription'){
- d.innerHTML='<h2>Моя подписка</h2><p>Статус: <b class="gold">Ожидает подключения</b></p><p>Срок действия: пока не активирован</p>';
+  d.innerHTML=`
+   <h2>Моя подписка</h2>
+   <div class="link">СТАТУС · ОЖИДАЕТ АКТИВАЦИИ</div>
+   <p>Тариф: <b class="gold">Не выбран</b></p>
+   <p>Срок действия: пока не активирован</p>
+   <p>Информация о подписке будет загружаться из твоего личного кабинета после подключения API.</p>`;
  }
+
  if(page==='instructions'){
- d.innerHTML='<h2>Инструкция подключения</h2><p>Выбери своё устройство:</p><ul><li>iPhone — установка Happ, затем импорт ссылки подписки.</li><li>Android — установка совместимого VPN-клиента и импорт ссылки.</li><li>Windows — установка клиента, импорт конфигурации.</li><li>macOS — установка клиента, импорт конфигурации.</li></ul><p>Точная инструкция появится после выбора протокола и запуска сервера.</p>';
+  d.innerHTML=`
+   <h2>Подключение устройств</h2>
+   <p>ALI VPN будет поддерживать основные платформы:</p>
+   <ul>
+    <li><b>iPhone / iPad</b> — приложение Happ и импорт конфигурации.</li>
+    <li><b>Android</b> — совместимый VPN-клиент.</li>
+    <li><b>Windows</b> — клиент для подключения.</li>
+    <li><b>macOS</b> — приложение для компьютера.</li>
+   </ul>
+   <p>Подробные инструкции и конфигурация появятся после запуска сервера.</p>`;
  }
+
  if(page==='referral'){
- const id=tg?.initDataUnsafe?.user?.id;
- const bot='alishkas001_bot';
- const link=id?'https://t.me/'+bot+'?start=ref_'+id:'Открой приложение через Telegram, чтобы получить ссылку.';
- d.innerHTML='<h2>Пригласить друга</h2><p>Поделись личной ссылкой. Мы будем учитывать новых пользователей, которые запустят бота по ней.</p><div class="link" id="refLink"></div><button class="primary" onclick="copyReferral()">Скопировать ссылку</button><p>Приглашено друзей: <b class="gold">0</b></p><p>Счётчик заработает после подключения бота и базы данных.</p>';
- document.getElementById('refLink').textContent=link;
- window.referralLink=link;
+  const id=tg?.initDataUnsafe?.user?.id;
+  const bot='alishkas001_bot';
+  const link=id
+   ?'https://t.me/'+bot+'?start=ref_'+id
+   :'Открой приложение через Telegram, чтобы получить ссылку.';
+
+  window.referralLink=link;
+
+  d.innerHTML=`
+   <h2>Пригласи друга</h2>
+   <p>Поделись своей персональной ссылкой ALI VPN.</p>
+   <div class="link" id="refLink"></div>
+   <button class="primary" onclick="copyReferral()">СКОПИРОВАТЬ ССЫЛКУ</button>
+   <p>Количество приглашённых: <b class="gold">0</b></p>
+   <p>Статистика приглашений появится после подключения данных бота.</p>`;
+
+  document.getElementById('refLink').textContent=link;
  }
- box.scrollIntoView({behavior:'smooth'});
+
+ box.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function closePanel(){document.getElementById('content').style.display='none';}
+
+function closePanel(){
+ document.getElementById('content').style.display='none';
+}
+
+function goHome(button){
+ closePanel();
+ document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+ button.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
 function support(){
  const url='https://t.me/allishkas';
  if(tg?.openTelegramLink)tg.openTelegramLink(url);
  else window.open(url,'_blank');
 }
-function copyReferral(){
- if(window.referralLink && !window.referralLink.startsWith('Открой')){
- if(tg?.showPopup){
- navigator.clipboard?.writeText(window.referralLink);
- tg.showPopup({message:'Ссылка скопирована'});
- }else if(navigator.clipboard){
- navigator.clipboard.writeText(window.referralLink).then(()=>alert('Ссылка скопирована'));
+
+async function copyReferral(){
+ const link=window.referralLink;
+ if(!link||link.startsWith('Открой')){
+  alert('Открой приложение через Telegram');
+  return;
  }
- }else alert('Открой приложение через Telegram');
+ try{
+  if(navigator.clipboard?.writeText){
+   await navigator.clipboard.writeText(link);
+  }else{
+   const input=document.createElement('textarea');
+   input.value=link;
+   document.body.appendChild(input);
+   input.select();
+   document.execCommand('copy');
+   input.remove();
+  }
+  if(tg?.showToast)tg.showToast({message:'Ссылка скопирована'});
+  else alert('Ссылка скопирована');
+ }catch(e){
+  alert('Не удалось скопировать ссылку. Попробуй ещё раз.');
+ }
 }
 </script>
 </body>
