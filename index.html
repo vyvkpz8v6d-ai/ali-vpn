@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#090909">
+  <title>ALI VPN</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { color-scheme: dark; --gold:#d8b66a; --muted:#9a9488; }
+    * { box-sizing:border-box }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% -10%,#302719 0,#11100e 38%,#080808 78%); color:#f6f1e7; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { width:min(100%,520px); margin:auto; padding:28px 20px 34px; }
+    .brand { text-align:center; padding:24px 0 28px; }
+    .mark { width:66px;height:66px;border:1px solid #80683c;border-radius:20px;display:grid;place-items:center;margin:0 auto 15px;color:var(--gold);font-size:27px;font-weight:800;letter-spacing:-2px;box-shadow:0 0 35px #d8b66a18; }
+    h1 { margin:0; letter-spacing:5px; font-size:27px; font-weight:700; }
+    .sub { margin:9px 0 0; color:var(--muted); font-size:13px; letter-spacing:1.2px; }
+    .status { display:flex;align-items:center;justify-content:center;gap:8px;color:#c9bd9e;font-size:12px;margin:0 0 22px; }
+    .dot { width:7px;height:7px;background:#b89a56;border-radius:50%;box-shadow:0 0 10px #d8b66a88; }
+    .panel { border:1px solid #4b402c;background:linear-gradient(145deg,#191714,#100f0d);border-radius:20px;padding:20px;margin-bottom:14px; }
+    .panel h2 { font-size:16px;margin:0 0 8px; }
+    .panel p { color:#aaa397;font-size:13px;line-height:1.55;margin:0; }
+    .primary { width:100%;border:0;border-radius:14px;padding:16px 18px;background:linear-gradient(100deg,#c8a45b,#f0d38d);color:#17130b;font-weight:750;font-size:15px;margin-top:18px; }
+    .grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px; }
+    .tile { min-height:92px;border:1px solid #383127;border-radius:15px;background:#14120f;color:#eee7d8;text-align:left;padding:15px;font-size:13px;font-weight:650; }
+    .tile span { display:block;color:var(--gold);font-size:19px;margin-bottom:9px; }
+    .note { text-align:center;color:#777064;font-size:11px;line-height:1.5;margin:22px 10px 0; }
+    #message { display:none;margin-top:12px;padding:13px;border-radius:12px;background:#211d15;border:1px solid #6c5831;color:#e5d2a4;font-size:13px;line-height:1.45; }
+  </style>
+</head>
+<body>
+<main>
+  <header class="brand">
+    <div class="mark">A</div>
+    <h1>ALI VPN</h1>
+    <p class="sub">PRIVATE ACCESS · SIMPLE CONNECTION</p>
+  </header>
+  <div class="status"><i class="dot"></i> ПРИВАТНЫЙ ДОСТУП ДЛЯ ДРУЗЕЙ</div>
+  <section class="panel">
+    <h2>Твой личный VPN</h2>
+    <p>Управляй доступом и получай инструкции для подключения с одного экрана.</p>
+    <button class="primary" onclick="showMessage('Выдача VPN-доступа пока настраивается. Когда подключим сервер, здесь появится твоя персональная ссылка.')">Получить VPN</button>
+  </section>
+  <div class="grid">
+    <button class="tile" onclick="showMessage('Когда сервер будет подключён, здесь отобразится статус и срок действия твоего доступа.')"><span>◈</span>Моя подписка</button>
+    <button class="tile" onclick="showMessage('Инструкции для iPhone, Android, Windows и macOS появятся после выбора VPN-протокола и клиента.')"><span>⌘</span>Инструкция подключения</button>
+    <button class="tile" onclick="showMessage('Доступ выдаётся только владельцу и приглашённым друзьям.')"><span>♧</span>Пригласить друга</button>
+    <button class="tile" onclick="showMessage('Добавим контакт поддержки перед запуском.')"><span>✉</span>Поддержка</button>
+  </div>
+  <div id="message" role="status"></div>
+  <p class="note">ALI VPN · PRIVATE ACCESS<br>Сервис находится в разработке. VPN-подключение ещё не активировано.</p>
+</main>
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
+  function showMessage(text) {
+    const box = document.getElementById('message');
+    box.textContent = text;
+    box.style.display = 'block';
+  }
+</script>
+</body>
+</html>
