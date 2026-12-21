@@ -1,14 +1,393 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALI VPN ADMIN TEST</title>
+<title>ALI VPN — Admin</title>
+<style>
+:root{
+ --bg:#090909;--panel:#121212;--panel2:#181818;
+ --gold:#d5ad59;--gold2:#f0d18a;--text:#f5f0e5;
+ --muted:#858585;--border:#29251d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0d0d0d;border-right:1px solid var(--border);padding:24px 15px;flex-shrink:0}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;padding:5px 12px}
+.logo span{color:var(--gold)}
+.brand-sub{font-size:10px;color:var(--gold);letter-spacing:3px;padding:5px 12px 28px}
+.nav-title{font-size:10px;color:#666;letter-spacing:2px;padding:15px 12px 8px}
+.nav button{width:100%;border:0;background:none;color:#aaa;text-align:left;padding:13px 12px;border-radius:9px;margin:2px 0;font-size:13px}
+.nav button:hover,.nav button.active{background:#211b10;color:var(--gold2)}
+.nav button.active{border-left:2px solid var(--gold)}
+.sidebar-bottom{margin-top:35px;padding:13px;border:1px solid var(--border);border-radius:10px;color:#aaa;font-size:11px;line-height:1.6}
+main{flex:1;min-width:0}
+.topbar{height:70px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+.topbar-title{font-size:13px;color:#aaa}
+.admin{font-size:12px;color:var(--gold);border:1px solid #554323;padding:9px 13px;border-radius:20px}
+.content{padding:27px;max-width:1250px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:26px;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:25px}
+.section-title{font-size:12px;color:var(--gold);letter-spacing:2px;margin:25px 0 14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:18px}
+.card small{font-size:12px;color:var(--muted)}
+.value{font-size:27px;font-weight:bold;margin-top:12px}
+.gold{color:var(--gold)}
+.card-note{font-size:11px;color:#777;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.module{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:12px;cursor:pointer}
+.module:hover{border-color:#80652f}
+.module strong{font-size:14px;display:block;margin-bottom:9px}
+.module span{font-size:12px;color:#888}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:20px;margin-bottom:17px}
+.panel h3{font-size:15px;margin:0 0 17px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--border);font-size:12px}
+th{color:#888;font-weight:normal}
+td{color:#ddd}
+.status{padding:5px 8px;border-radius:20px;font-size:10px;background:#202016;color:#d5ad59}
+.status.off{background:#251515;color:#d77d7d}
+.btn{background:var(--gold);color:#17120a;border:0;border-radius:8px;padding:11px 16px;font-weight:bold;font-size:12px}
+.btn:hover{background:var(--gold2)}
+.btn.secondary{background:#242424;color:#ddd;border:1px solid #444}
+.btn.danger{background:#391b1b;color:#efaaaa}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.field{margin-bottom:15px}
+.field label{display:block;color:#aaa;font-size:12px;margin-bottom:8px}
+.field input,.field textarea,.field select{width:100%;background:#090909;color:white;border:1px solid #37332b;border-radius:8px;padding:12px;outline:none}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.notice{padding:15px;border:1px solid #554323;background:#19150e;color:#cbb98f;border-radius:10px;font-size:12px;line-height:1.6;margin:18px 0}
+.empty{padding:25px;text-align:center;color:#777;font-size:13px}
+.search{max-width:300px}
+.mobile-menu{display:none;background:none;border:0;color:var(--gold);font-size:23px}
+footer{text-align:center;color:#555;font-size:10px;padding:25px}
+@media(max-width:850px){
+ .sidebar{width:205px}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .sidebar{display:none;position:fixed;z-index:5;top:0;bottom:0;left:0;width:250px;box-shadow:10px 0 30px #000}
+ .sidebar.open{display:block}
+ .mobile-menu{display:block}
+ .topbar{padding:0 15px}
+ .content{padding:20px 14px}
+ .stats{gap:9px}
+ .card{padding:14px}
+ .value{font-size:23px}
+ .grid{grid-template-columns:1fr 1fr}
+ .two{grid-template-columns:1fr}
+ h1{font-size:23px}
+}
+</style>
 </head>
-<body style="background:#090909;color:#d5ad59;font-family:Arial;text-align:center;padding:60px 15px">
-<h1>ALI VPN</h1>
-<h2>ADMIN PANEL</h2>
-<p>Страница успешно опубликована!</p>
+<body>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+ <div class="logo">ALI <span>VPN</span></div>
+ <div class="brand-sub">ADMINISTRATION</div>
+
+ <div class="nav-title">ГЛАВНОЕ</div>
+ <div class="nav">
+  <button class="active" data-page="dashboard">◈ Обзор</button>
+  <button data-page="users">♙ Пользователи</button>
+  <button data-page="subscriptions">◉ Подписки</button>
+  <button data-page="payments">▣ Платежи</button>
+ </div>
+
+ <div class="nav-title">УПРАВЛЕНИЕ</div>
+ <div class="nav">
+  <button data-page="plans">◇ Тарифы</button>
+  <button data-page="referrals">♧ Рефералы</button>
+  <button data-page="campaigns">▤ Реклама и рассылки</button>
+ </div>
+
+ <div class="nav-title">ДОПОЛНИТЕЛЬНО</div>
+ <div class="nav">
+  <button data-page="analytics">▥ Аналитика</button>
+  <button data-page="support">♧ Поддержка</button>
+  <button data-page="settings">⚙ Настройки</button>
+ </div>
+
+ <div class="sidebar-bottom">
+  <span class="gold">ALI VPN</span><br>
+  Версия панели 1.0<br>
+  Интерфейс в разработке
+ </div>
+</aside>
+
+<main>
+ <div class="topbar">
+  <div style="display:flex;align-items:center;gap:12px">
+   <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+   <div class="topbar-title">ALI VPN / <span id="topTitle">Обзор</span></div>
+  </div>
+  <div class="admin">● ADMIN</div>
+ </div>
+
+ <div class="content">
+
+ <section class="page active" id="dashboard">
+  <h1>Панель управления</h1>
+  <div class="subtitle">Добро пожаловать в административную систему ALI VPN</div>
+
+  <div class="section-title">ОСНОВНЫЕ ПОКАЗАТЕЛИ</div>
+  <div class="stats">
+   <div class="card"><small>Всего пользователей</small><div class="value">—</div><div class="card-note">Ожидает подключения базы</div></div>
+   <div class="card"><small>Активные подписки</small><div class="value gold">—</div><div class="card-note">Текущие подключения</div></div>
+   <div class="card"><small>Платежи</small><div class="value">—</div><div class="card-note">Все операции</div></div>
+   <div class="card"><small>Рефералы</small><div class="value">—</div><div class="card-note">Приглашённые пользователи</div></div>
+  </div>
+
+  <div class="section-title">БЫСТРЫЙ ДОСТУП</div>
+  <div class="grid">
+   <div class="module" onclick="showPage('users')"><strong>♙ Пользователи</strong><span>Аккаунты и блокировки</span></div>
+   <div class="module" onclick="showPage('subscriptions')"><strong>◉ Подписки</strong><span>Сроки и статусы</span></div>
+   <div class="module" onclick="showPage('campaigns')"><strong>▤ Реклама</strong><span>Создание объявлений</span></div>
+   <div class="module" onclick="showPage('plans')"><strong>◇ Тарифы</strong><span>Цены и периоды</span></div>
+   <div class="module" onclick="showPage('payments')"><strong>▣ Платежи</strong><span>История оплат</span></div>
+   <div class="module" onclick="showPage('analytics')"><strong>▥ Аналитика</strong><span>Статистика сервиса</span></div>
+  </div>
+
+  <div class="notice">Система пока находится в режиме разработки. Данные и управление появятся после подключения защищённого серверного API.</div>
+ </section>
+
+ <section class="page" id="users">
+  <h1>Пользователи</h1>
+  <div class="subtitle">Управление клиентскими аккаунтами ALI VPN</div>
+  <div class="panel">
+   <div class="field"><label>Поиск пользователя</label><input id="userSearch" class="search" placeholder="Telegram ID или username" oninput="searchUsers()"></div>
+   <div class="table-wrap">
+    <table><thead><tr><th>ПОЛЬЗОВАТЕЛЬ</th><th>TELEGRAM ID</th><th>СТАТУС</th><th>ДЕЙСТВИЕ</th></tr></thead>
+    <tbody id="usersTable"><tr><td colspan="4" class="empty">Подключим список пользователей из базы данных D1</td></tr></tbody></table>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="subscriptions">
+  <h1>Подписки</h1>
+  <div class="subtitle">Контроль доступа и сроков действия подписок</div>
+  <div class="stats">
+   <div class="card"><small>Активные</small><div class="value gold">—</div></div>
+   <div class="card"><small>Истекшие</small><div class="value">—</div></div>
+   <div class="card"><small>Ожидают оплаты</small><div class="value">—</div></div>
+   <div class="card"><small>Всего</small><div class="value">—</div></div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+   <h3>Список подписок</h3>
+   <div class="empty">Подключение к таблице subscriptions будет следующим этапом.</div>
+  </div>
+ </section>
+
+ <section class="page" id="payments">
+  <h1>Платежи</h1>
+  <div class="subtitle">История финансовых операций</div>
+  <div class="panel">
+   <h3>История платежей</h3>
+   <div class="table-wrap">
+    <table><thead><tr><th>ID</th><th>ПОЛЬЗОВАТЕЛЬ</th><th>СУММА</th><th>СТАТУС</th><th>ДАТА</th></tr></thead>
+    <tbody><tr><td colspan="5" class="empty">Платежи появятся после подключения базы данных и платёжной системы.</td></tr></tbody></table>
+   </div>
+  </div>
+ </section>
+
+ <section class="page" id="plans">
+  <h1>Тарифы</h1>
+  <div class="subtitle">Настройка стоимости и продолжительности подписок</div>
+  <div class="grid">
+   <div class="card"><small>7 дней</small><div class="value gold">— ₽</div><div class="card-note">Недельный тариф</div></div>
+   <div class="card"><small>30 дней</small><div class="value gold">— ₽</div><div class="card-note">Месячный тариф</div></div>
+   <div class="card"><small>90 дней</small><div class="value gold">— ₽</div><div class="card-note">Квартальный тариф</div></div>
+  </div>
+  <div class="notice">Здесь позже можно будет создавать тарифы, менять цены, включать и отключать предложения. Изменения будут сохраняться в базе.</div>
+ </section>
+
+ <section class="page" id="referrals">
+  <h1>Реферальная система</h1>
+  <div class="subtitle">Приглашения и рост аудитории</div>
+  <div class="stats">
+   <div class="card"><small>Приглашено пользователей</small><div class="value gold">—</div></div>
+   <div class="card"><small>Активные рефералы</small><div class="value">—</div></div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+   <h3>Настройки реферальной программы</h3>
+   <div class="field"><label>Бонус за приглашение</label><input placeholder="Настроим позже"></div>
+   <div class="notice">Будет учитываться уникальность приглашений. Самоприглашения и повторные начисления будут блокироваться сервером.</div>
+  </div>
+ </section>
+
+ <section class="page" id="campaigns">
+  <h1>Реклама и рассылки</h1>
+  <div class="subtitle">Создание рекламных кампаний и объявлений</div>
+
+  <div class="panel">
+   <h3>Создать рекламное объявление</h3>
+   <div class="field"><label>Название кампании</label><input id="campaignTitle" placeholder="Например: Новогодняя акция"></div>
+   <div class="field"><label>Текст объявления</label><textarea id="campaignText" placeholder="Напишите текст для пользователей..."></textarea></div>
+   <div class="two">
+    <div class="field"><label>Текст кнопки</label><input id="campaignButton" placeholder="Подробнее"></div>
+    <div class="field"><label>Ссылка кнопки</label><input id="campaignUrl" placeholder="https://..."></div>
+   </div>
+   <div class="field"><label>Тип контента</label>
+    <select id="campaignMedia"><option value="text">Только текст</option><option value="photo">Фото — подключим позже</option><option value="video">Видео — подключим позже</option></select>
+   </div>
+   <div class="field"><label>Аудитория</label>
+    <select id="campaignAudience"><option>Пользователи, согласившиеся на рекламу</option><option>Тестовая аудитория</option></select>
+   </div>
+   <div class="actions">
+    <button class="btn" onclick="previewCampaign()">Предпросмотр</button>
+    <button class="btn secondary" onclick="saveCampaign()">Сохранить черновик</button>
+   </div>
+   <div class="notice">Пока объявления сохраняются только в демонстрационном интерфейсе. Реальная рассылка будет подключена через Worker с очередью, ограничением скорости и учётом согласия пользователей.</div>
+  </div>
+
+  <div class="panel">
+   <h3>Мои кампании</h3>
+   <div id="campaignList" class="empty">Пока нет сохранённых черновиков.</div>
+  </div>
+ </section>
+
+ <section class="page" id="analytics">
+  <h1>Аналитика</h1>
+  <div class="subtitle">Показатели и развитие сервиса</div>
+  <div class="stats">
+   <div class="card"><small>Новые пользователи</small><div class="value">—</div></div>
+   <div class="card"><small>Выручка</small><div class="value gold">— ₽</div></div>
+   <div class="card"><small>Продления</small><div class="value">—</div></div>
+   <div class="card"><small>Конверсия</small><div class="value">— %</div></div>
+  </div>
+  <div class="panel" style="margin-top:18px"><h3>Статистика за период</h3><div class="empty">Графики появятся после подключения аналитики.</div></div>
+ </section>
+
+ <section class="page" id="support">
+  <h1>Поддержка</h1>
+  <div class="subtitle">Обращения клиентов</div>
+  <div class="panel">
+   <h3>Канал поддержки</h3>
+   <p style="color:#aaa;font-size:13px">Telegram: @allishkas</p>
+   <a href="https://t.me/allishkas" target="_blank"><button class="btn">Открыть поддержку</button></a>
+  </div>
+ </section>
+
+ <section class="page" id="settings">
+  <h1>Настройки</h1>
+  <div class="subtitle">Основные параметры сервиса</div>
+  <div class="panel">
+   <h3>Информация о проекте</h3>
+   <div class="field"><label>Название сервиса</label><input value="ALI VPN" disabled></div>
+   <div class="field"><label>Telegram-бот</label><input value="@alishkas001_bot" disabled></div>
+   <div class="field"><label>Поддержка</label><input value="@allishkas" disabled></div>
+   <div class="notice">Безопасная авторизация, настройки доступа и системные параметры подключим на серверной стороне. Секретные ключи нельзя размещать в этом HTML-файле.</div>
+  </div>
+ </section>
+
+ </div>
+ <footer>ALI VPN © 2026 · ADMINISTRATION SYSTEM</footer>
+</main>
+</div>
+
+<div id="preview" style="display:none;position:fixed;inset:0;background:#000c;z-index:10;align-items:center;justify-content:center;padding:20px">
+ <div class="panel" style="width:100%;max-width:430px">
+  <h3>Предпросмотр объявления</h3>
+  <div id="previewContent" style="white-space:pre-wrap;color:#ddd;font-size:14px;line-height:1.6"></div>
+  <div class="actions" style="margin-top:20px">
+   <button class="btn secondary" onclick="closePreview()">Закрыть</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const titles={
+ dashboard:"Обзор",users:"Пользователи",subscriptions:"Подписки",
+ payments:"Платежи",plans:"Тарифы",referrals:"Рефералы",
+ campaigns:"Реклама и рассылки",analytics:"Аналитика",
+ support:"Поддержка",settings:"Настройки"
+};
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(!page)return;
+ page.classList.add("active");
+ const btn=document.querySelector('[data-page="'+id+'"]');
+ if(btn)btn.classList.add("active");
+ document.getElementById("topTitle").textContent=titles[id]||id;
+ document.getElementById("sidebar").classList.remove("open");
+ window.scrollTo(0,0);
+}
+
+document.querySelectorAll("[data-page]").forEach(btn=>{
+ btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+
+function toggleMenu(){
+ document.getElementById("sidebar").classList.toggle("open");
+}
+
+function previewCampaign(){
+ const title=document.getElementById("campaignTitle").value.trim();
+ const message=document.getElementById("campaignText").value.trim();
+ const button=document.getElementById("campaignButton").value.trim();
+ const url=document.getElementById("campaignUrl").value.trim();
+ if(!title||!message){alert("Заполните название и текст объявления.");return;}
+ document.getElementById("previewContent").textContent=
+ title+"\n\n"+message+(button?"\n\n["+button+"]":"")+(url?"\n"+url:"");
+ document.getElementById("preview").style.display="flex";
+}
+
+function closePreview(){
+ document.getElementById("preview").style.display="none";
+}
+
+function saveCampaign(){
+ const title=document.getElementById("campaignTitle").value.trim();
+ const message=document.getElementById("campaignText").value.trim();
+ if(!title||!message){alert("Заполните название и текст объявления.");return;}
+ const card=document.createElement("div");
+ card.className="card";
+ card.style.marginBottom="10px";
+ const name=document.createElement("strong");
+ name.style.color="#d5ad59";
+ name.textContent=title;
+ const body=document.createElement("p");
+ body.style.color="#aaa";
+ body.style.fontSize="12px";
+ body.textContent=message;
+ const status=document.createElement("small");
+ status.textContent="ДЕМО · ЧЕРНОВИК";
+ card.append(name,body,status);
+ const list=document.getElementById("campaignList");
+ if(list.classList.contains("empty")){list.className="";list.textContent="";}
+ list.prepend(card);
+ alert("Черновик добавлен в демонстрационный список. На сервер он пока не отправлен.");
+}
+
+function searchUsers(){
+ const value=document.getElementById("userSearch").value.trim();
+ const table=document.getElementById("usersTable");
+ table.innerHTML="";
+ const row=document.createElement("tr");
+ const cell=document.createElement("td");
+ cell.colSpan=4;
+ cell.className="empty";
+ cell.textContent=value?
+ "Поиск заработает после подключения базы данных. Сейчас данные пользователей не загружены.":
+ "Подключим список пользователей из базы данных D1";
+ row.appendChild(cell);
+ table.appendChild(row);
+}
+</script>
 </body>
 </html>
-
