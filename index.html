@@ -1,63 +1,106 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#090909">
-  <title>ALI VPN</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root { color-scheme: dark; --gold:#d8b66a; --muted:#9a9488; }
-    * { box-sizing:border-box }
-    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% -10%,#302719 0,#11100e 38%,#080808 78%); color:#f6f1e7; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    main { width:min(100%,520px); margin:auto; padding:28px 20px 34px; }
-    .brand { text-align:center; padding:24px 0 28px; }
-    .mark { width:66px;height:66px;border:1px solid #80683c;border-radius:20px;display:grid;place-items:center;margin:0 auto 15px;color:var(--gold);font-size:27px;font-weight:800;letter-spacing:-2px;box-shadow:0 0 35px #d8b66a18; }
-    h1 { margin:0; letter-spacing:5px; font-size:27px; font-weight:700; }
-    .sub { margin:9px 0 0; color:var(--muted); font-size:13px; letter-spacing:1.2px; }
-    .status { display:flex;align-items:center;justify-content:center;gap:8px;color:#c9bd9e;font-size:12px;margin:0 0 22px; }
-    .dot { width:7px;height:7px;background:#b89a56;border-radius:50%;box-shadow:0 0 10px #d8b66a88; }
-    .panel { border:1px solid #4b402c;background:linear-gradient(145deg,#191714,#100f0d);border-radius:20px;padding:20px;margin-bottom:14px; }
-    .panel h2 { font-size:16px;margin:0 0 8px; }
-    .panel p { color:#aaa397;font-size:13px;line-height:1.55;margin:0; }
-    .primary { width:100%;border:0;border-radius:14px;padding:16px 18px;background:linear-gradient(100deg,#c8a45b,#f0d38d);color:#17130b;font-weight:750;font-size:15px;margin-top:18px; }
-    .grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px; }
-    .tile { min-height:92px;border:1px solid #383127;border-radius:15px;background:#14120f;color:#eee7d8;text-align:left;padding:15px;font-size:13px;font-weight:650; }
-    .tile span { display:block;color:var(--gold);font-size:19px;margin-bottom:9px; }
-    .note { text-align:center;color:#777064;font-size:11px;line-height:1.5;margin:22px 10px 0; }
-    #message { display:none;margin-top:12px;padding:13px;border-radius:12px;background:#211d15;border:1px solid #6c5831;color:#e5d2a4;font-size:13px;line-height:1.45; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>ALI VPN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#302719,#090909 65%);color:#f5eddb;font-family:Arial,sans-serif}
+main{max-width:500px;margin:auto;padding:28px 19px}
+header{text-align:center;padding:25px 0}
+.logo{width:70px;height:70px;border:1px solid #d8b66a;border-radius:20px;display:grid;place-items:center;margin:auto;color:#e3c47d;font-size:30px;font-weight:bold}
+h1{letter-spacing:5px;margin:15px 0 7px}
+.sub{font-size:11px;color:#a89c83;letter-spacing:2px}
+.panel{background:#17140f;border:1px solid #51432a;border-radius:18px;padding:20px;margin-bottom:14px}
+h2{font-size:17px}
+p{color:#aaa08e;font-size:13px;line-height:1.6}
+button{cursor:pointer}
+.primary{width:100%;padding:16px;border:0;border-radius:13px;background:linear-gradient(100deg,#c8a45b,#f0d38d);font-weight:bold;color:#17130b;font-size:15px;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#17140f;border:1px solid #493c27;color:#f5eddb;border-radius:15px;padding:18px 12px;text-align:left;min-height:100px;font-weight:bold}
+.tile span{display:block;color:#d8b66a;font-size:22px;margin-bottom:12px}
+#content{display:none;margin-top:15px}
+.gold{color:#d8b66a}
+.link{overflow-wrap:anywhere;background:#0b0b0b;padding:12px;border-radius:10px;font-size:12px;color:#e3c47d}
+.back{background:none;color:#d8b66a;border:0;padding:12px 0}
+ul{padding-left:20px;color:#c9bd9e;font-size:13px;line-height:1.9}
+</style>
 </head>
 <body>
 <main>
-  <header class="brand">
-    <div class="mark">A</div>
-    <h1>ALI VPN</h1>
-    <p class="sub">PRIVATE ACCESS · SIMPLE CONNECTION</p>
-  </header>
-  <div class="status"><i class="dot"></i> ПРИВАТНЫЙ ДОСТУП ДЛЯ ДРУЗЕЙ</div>
-  <section class="panel">
-    <h2>Твой личный VPN</h2>
-    <p>Управляй доступом и получай инструкции для подключения с одного экрана.</p>
-    <button class="primary" onclick="showMessage('Выдача VPN-доступа пока настраивается. Когда подключим сервер, здесь появится твоя персональная ссылка.')">Получить VPN</button>
-  </section>
-  <div class="grid">
-    <button class="tile" onclick="showMessage('Когда сервер будет подключён, здесь отобразится статус и срок действия твоего доступа.')"><span>◈</span>Моя подписка</button>
-    <button class="tile" onclick="showMessage('Инструкции для iPhone, Android, Windows и macOS появятся после выбора VPN-протокола и клиента.')"><span>⌘</span>Инструкция подключения</button>
-    <button class="tile" onclick="showMessage('Доступ выдаётся только владельцу и приглашённым друзьям.')"><span>♧</span>Пригласить друга</button>
-    <button class="tile" onclick="showMessage('Добавим контакт поддержки перед запуском.')"><span>✉</span>Поддержка</button>
-  </div>
-  <div id="message" role="status"></div>
-  <p class="note">ALI VPN · PRIVATE ACCESS<br>Сервис находится в разработке. VPN-подключение ещё не активировано.</p>
+<header>
+<div class="logo">A</div>
+<h1>ALI VPN</h1>
+<div class="sub">PRIVATE ACCESS · SIMPLE CONNECTION</div>
+</header>
+
+<section class="panel">
+<h2>Твой личный VPN</h2>
+<p>Приватный доступ для тебя и твоих друзей.</p>
+<button class="primary" onclick="show('vpn')">Получить VPN</button>
+</section>
+
+<div class="grid">
+<button class="tile" onclick="show('subscription')"><span>◈</span>Моя подписка</button>
+<button class="tile" onclick="show('instructions')"><span>⌘</span>Инструкция подключения</button>
+<button class="tile" onclick="show('referral')"><span>♧</span>Пригласить друга</button>
+<button class="tile" onclick="support()"><span>✉</span>Поддержка</button>
+</div>
+
+<section id="content" class="panel">
+<button class="back" onclick="closePanel()">← Назад</button>
+<div id="details"></div>
+</section>
 </main>
+
 <script>
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) { tg.ready(); tg.expand(); }
-  function showMessage(text) {
-    const box = document.getElementById('message');
-    box.textContent = text;
-    box.style.display = 'block';
-  }
+const tg=window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+function show(page){
+ const box=document.getElementById('content');
+ const d=document.getElementById('details');
+ box.style.display='block';
+
+ if(page==='vpn'){
+ d.innerHTML='<h2>Получить VPN</h2><p>VPN-сервер ещё подключается. Персональный доступ появится после настройки сервера.</p>';
+ }
+ if(page==='subscription'){
+ d.innerHTML='<h2>Моя подписка</h2><p>Статус: <b class="gold">Ожидает подключения</b></p><p>Срок действия: пока не активирован</p>';
+ }
+ if(page==='instructions'){
+ d.innerHTML='<h2>Инструкция подключения</h2><p>Выбери своё устройство:</p><ul><li>iPhone — установка Happ, затем импорт ссылки подписки.</li><li>Android — установка совместимого VPN-клиента и импорт ссылки.</li><li>Windows — установка клиента, импорт конфигурации.</li><li>macOS — установка клиента, импорт конфигурации.</li></ul><p>Точная инструкция появится после выбора протокола и запуска сервера.</p>';
+ }
+ if(page==='referral'){
+ const id=tg?.initDataUnsafe?.user?.id;
+ const bot='alishkas001_bot';
+ const link=id?'https://t.me/'+bot+'?start=ref_'+id:'Открой приложение через Telegram, чтобы получить ссылку.';
+ d.innerHTML='<h2>Пригласить друга</h2><p>Поделись личной ссылкой. Мы будем учитывать новых пользователей, которые запустят бота по ней.</p><div class="link" id="refLink"></div><button class="primary" onclick="copyReferral()">Скопировать ссылку</button><p>Приглашено друзей: <b class="gold">0</b></p><p>Счётчик заработает после подключения бота и базы данных.</p>';
+ document.getElementById('refLink').textContent=link;
+ window.referralLink=link;
+ }
+ box.scrollIntoView({behavior:'smooth'});
+}
+function closePanel(){document.getElementById('content').style.display='none';}
+function support(){
+ const url='https://t.me/allishkas';
+ if(tg?.openTelegramLink)tg.openTelegramLink(url);
+ else window.open(url,'_blank');
+}
+function copyReferral(){
+ if(window.referralLink && !window.referralLink.startsWith('Открой')){
+ if(tg?.showPopup){
+ navigator.clipboard?.writeText(window.referralLink);
+ tg.showPopup({message:'Ссылка скопирована'});
+ }else if(navigator.clipboard){
+ navigator.clipboard.writeText(window.referralLink).then(()=>alert('Ссылка скопирована'));
+ }
+ }else alert('Открой приложение через Telegram');
+}
 </script>
 </body>
 </html>
